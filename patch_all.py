@@ -1929,6 +1929,20 @@ def update_index_portal():
                 f.write(chem_html)
             print("  [Injected Amines] Chemistry/index.html")
 
+    # Ensure Curated Med-Hard Maths Test is in Maths/index.html
+    maths_idx = os.path.join(ROOT_DIR, "Maths", "index.html")
+    curated_file = os.path.join(ROOT_DIR, "Maths", "Curated Med-Hard Maths Test.html")
+    if os.path.exists(maths_idx) and os.path.exists(curated_file):
+        with open(maths_idx, "r", encoding="utf-8", errors="ignore") as f:
+            maths_html = f.read()
+        if 'data-t="curated med-hard maths"' not in maths_html:
+            curated_strip = '<div class="strip pH cB" data-t="curated med-hard maths"><div class="no">&#9733;</div><div class="mid"><b>Curated Med&ndash;Hard Maths Test</b><span>30 high-yield 2023&ndash;2025 PYQs &middot; All 15 chapters</span><div class="gl"><b>Custom Mock Test:</b> 15 Medium + 15 Difficult (24 MCQs + 6 Numericals)</div></div><div class="chips"><div class="tg"><em class="pr pH">High priority</em><em>Med &amp; Difficult</em><em>30 PYQs &middot; 75 min</em></div></div><div class="lk"><a class="go" href="Curated%20Med-Hard%20Maths%20Test.html">Start test &rsaquo;</a></div></div>'
+            if '<div class="list">' in maths_html:
+                maths_html = maths_html.replace('<div class="list">', '<div class="list">' + curated_strip, 1)
+                with open(maths_idx, "w", encoding="utf-8") as f:
+                    f.write(maths_html)
+                print("  [Injected Curated] Maths/index.html")
+
     # Update cross-subject drawer badges in each subject index
     for s_name in ["Maths", "Physics", "Chemistry"]:
         s_idx = os.path.join(ROOT_DIR, s_name, "index.html")
