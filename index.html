@@ -2399,7 +2399,7 @@ body.cbt-mode #savecur,
     <div class="overview-card-header">
       <div>
         <h2 class="overview-title">Preparation Overview</h2>
-        <p class="overview-desc">Aggregated progress, testing volume &amp; first-try accuracy across all 44 chapters</p>
+        <p class="overview-desc">Aggregated progress, testing volume &amp; first-try accuracy across all 81 chapters</p>
       </div>
       <div class="overview-actions">
         <button id="btnExportAllData" class="btn-tool export" type="button" title="Download backup of all test progress, attempts &amp; starred questions">
@@ -2420,7 +2420,7 @@ body.cbt-mode #savecur,
       <div class="metric-box">
         <div class="metric-lbl">Questions Attempted</div>
         <div class="metric-num" id="metricTotalQ">0</div>
-        <div class="metric-subtext">Across 44 chapters</div>
+        <div class="metric-subtext">Across 81 chapters</div>
       </div>
       <div class="metric-box">
         <div class="metric-lbl">First-Try Accuracy</div>
@@ -2446,7 +2446,7 @@ body.cbt-mode #savecur,
       <div class="meter-item">
         <div class="meter-header">
           <span>Mathematics</span>
-          <span class="meter-fraction" id="mathsFraction">0 / 15 Chapters (0%)</span>
+          <span class="meter-fraction" id="mathsFraction">0 / 29 Chapters (0%)</span>
         </div>
         <div class="meter-bar">
           <div class="meter-fill maths" id="mathsBar" style="width: 0%;"></div>
@@ -2455,7 +2455,7 @@ body.cbt-mode #savecur,
       <div class="meter-item">
         <div class="meter-header">
           <span>Physics</span>
-          <span class="meter-fraction" id="physicsFraction">0 / 15 Chapters (0%)</span>
+          <span class="meter-fraction" id="physicsFraction">0 / 31 Chapters (0%)</span>
         </div>
         <div class="meter-bar">
           <div class="meter-fill physics" id="physicsBar" style="width: 0%;"></div>
@@ -2464,7 +2464,7 @@ body.cbt-mode #savecur,
       <div class="meter-item">
         <div class="meter-header">
           <span>Chemistry</span>
-          <span class="meter-fraction" id="chemFraction">0 / 14 Chapters (0%)</span>
+          <span class="meter-fraction" id="chemFraction">0 / 21 Chapters (0%)</span>
         </div>
         <div class="meter-bar">
           <div class="meter-fill chemistry" id="chemBar" style="width: 0%;"></div>
@@ -2486,7 +2486,7 @@ body.cbt-mode #savecur,
         <div>
           <div class="subject-header">
             <h3 class="subject-card-title">Mathematics</h3>
-            <span class="subject-badge">15 Chapters Ready</span>
+            <span class="subject-badge">29 Chapters Ready</span>
           </div>
           <p class="subject-desc">Calculus, Vectors &amp; 3D Geometry, Matrices &amp; Determinants, Coordinate Geometry &amp; Limits.</p>
           <div class="subject-meta-chips">
@@ -2506,7 +2506,7 @@ body.cbt-mode #savecur,
         <div>
           <div class="subject-header">
             <h3 class="subject-card-title">Physics</h3>
-            <span class="subject-badge">15 Chapters Ready</span>
+            <span class="subject-badge">31 Chapters Ready</span>
           </div>
           <p class="subject-desc">Mechanics, Electromagnetism, Optics, Modern Physics, Thermodynamics, Waves &amp; Circuits.</p>
           <div class="subject-meta-chips">
@@ -2526,7 +2526,7 @@ body.cbt-mode #savecur,
         <div>
           <div class="subject-header">
             <h3 class="subject-card-title">Chemistry</h3>
-            <span class="subject-badge">14 Chapters Ready</span>
+            <span class="subject-badge">21 Chapters Ready</span>
           </div>
           <p class="subject-desc">General Organic Chemistry, Kinetics, Coordination, Electrochemistry, Solutions &amp; Mechanisms.</p>
           <div class="subject-meta-chips">
@@ -2620,10 +2620,10 @@ body.cbt-mode #savecur,
     <div class="modal-step-group">
       <span class="step-title">2. Choose Subject Pool</span>
       <div class="pills-row">
-        <div class="m-pill active" data-field="subject" data-val="all">All Subjects (44)</div>
-        <div class="m-pill" data-field="subject" data-val="Maths">Mathematics (15)</div>
-        <div class="m-pill" data-field="subject" data-val="Physics">Physics (15)</div>
-        <div class="m-pill" data-field="subject" data-val="Chemistry">Chemistry (14)</div>
+        <div class="m-pill active" data-field="subject" data-val="all">All Subjects (81)</div>
+        <div class="m-pill" data-field="subject" data-val="Maths">Mathematics (29)</div>
+        <div class="m-pill" data-field="subject" data-val="Physics">Physics (31)</div>
+        <div class="m-pill" data-field="subject" data-val="Chemistry">Chemistry (21)</div>
       </div>
     </div>
 
@@ -2677,6 +2677,21 @@ var CHAPTER_POOL = [
     "url": "Maths/Area Under Curves PYQ Practice.html"
   },
   {
+    "name": "Binomial Theorem",
+    "subject": "Maths",
+    "url": "Maths/Binomial Theorem PYQ Practice.html"
+  },
+  {
+    "name": "Circle",
+    "subject": "Maths",
+    "url": "Maths/Circle PYQ Practice.html"
+  },
+  {
+    "name": "Complex Numbers",
+    "subject": "Maths",
+    "url": "Maths/Complex Numbers PYQ Practice.html"
+  },
+  {
     "name": "Continuity and Differentiability",
     "subject": "Maths",
     "url": "Maths/Continuity and Differentiability PYQ Practice.html"
@@ -2697,9 +2712,24 @@ var CHAPTER_POOL = [
     "url": "Maths/Differential Equations PYQ Practice.html"
   },
   {
+    "name": "Differentiation",
+    "subject": "Maths",
+    "url": "Maths/Differentiation PYQ Practice.html"
+  },
+  {
+    "name": "Ellipse",
+    "subject": "Maths",
+    "url": "Maths/Ellipse PYQ Practice.html"
+  },
+  {
     "name": "Functions",
     "subject": "Maths",
     "url": "Maths/Functions PYQ Practice.html"
+  },
+  {
+    "name": "Hyperbola",
+    "subject": "Maths",
+    "url": "Maths/Hyperbola PYQ Practice.html"
   },
   {
     "name": "Indefinite Integration",
@@ -2722,9 +2752,29 @@ var CHAPTER_POOL = [
     "url": "Maths/Matrices PYQ Practice.html"
   },
   {
+    "name": "Parabola",
+    "subject": "Maths",
+    "url": "Maths/Parabola PYQ Practice.html"
+  },
+  {
+    "name": "Permutation and Combination",
+    "subject": "Maths",
+    "url": "Maths/Permutation and Combination PYQ Practice.html"
+  },
+  {
     "name": "Probability",
     "subject": "Maths",
     "url": "Maths/Probability PYQ Practice.html"
+  },
+  {
+    "name": "Quadratic Equations",
+    "subject": "Maths",
+    "url": "Maths/Quadratic Equations PYQ Practice.html"
+  },
+  {
+    "name": "Sequences and Series",
+    "subject": "Maths",
+    "url": "Maths/Sequences and Series PYQ Practice.html"
   },
   {
     "name": "Sets and Relations",
@@ -2732,9 +2782,29 @@ var CHAPTER_POOL = [
     "url": "Maths/Sets and Relations PYQ Practice.html"
   },
   {
+    "name": "Statistics",
+    "subject": "Maths",
+    "url": "Maths/Statistics PYQ Practice.html"
+  },
+  {
+    "name": "Straight Lines",
+    "subject": "Maths",
+    "url": "Maths/Straight Lines PYQ Practice.html"
+  },
+  {
     "name": "Three Dimensional Geometry",
     "subject": "Maths",
     "url": "Maths/Three Dimensional Geometry PYQ Practice.html"
+  },
+  {
+    "name": "Trigonometric Equations",
+    "subject": "Maths",
+    "url": "Maths/Trigonometric Equations PYQ Practice.html"
+  },
+  {
+    "name": "Trigonometric Ratios and Identities",
+    "subject": "Maths",
+    "url": "Maths/Trigonometric Ratios and Identities PYQ Practice.html"
   },
   {
     "name": "Vector Algebra",
@@ -2755,6 +2825,11 @@ var CHAPTER_POOL = [
     "name": "Capacitance",
     "subject": "Physics",
     "url": "Physics/Capacitance PYQ Practice.html"
+  },
+  {
+    "name": "Centre of Mass Momentum and Collision",
+    "subject": "Physics",
+    "url": "Physics/Centre of Mass Momentum and Collision PYQ Practice.html"
   },
   {
     "name": "Current Electricity",
@@ -2787,6 +2862,21 @@ var CHAPTER_POOL = [
     "url": "Physics/Experimental Physics PYQ Practice.html"
   },
   {
+    "name": "Gravitation",
+    "subject": "Physics",
+    "url": "Physics/Gravitation PYQ Practice.html"
+  },
+  {
+    "name": "Kinetic Theory of Gases",
+    "subject": "Physics",
+    "url": "Physics/Kinetic Theory of Gases PYQ Practice.html"
+  },
+  {
+    "name": "Laws of Motion",
+    "subject": "Physics",
+    "url": "Physics/Laws of Motion PYQ Practice.html"
+  },
+  {
     "name": "Magnetic Effects of Current",
     "subject": "Physics",
     "url": "Physics/Magnetic Effects of Current PYQ Practice.html"
@@ -2797,9 +2887,39 @@ var CHAPTER_POOL = [
     "url": "Physics/Magnetic Properties of Matter PYQ Practice.html"
   },
   {
+    "name": "Mathematics in Physics",
+    "subject": "Physics",
+    "url": "Physics/Mathematics in Physics PYQ Practice.html"
+  },
+  {
+    "name": "Mechanical Properties of Fluids",
+    "subject": "Physics",
+    "url": "Physics/Mechanical Properties of Fluids PYQ Practice.html"
+  },
+  {
+    "name": "Mechanical Properties of Solids",
+    "subject": "Physics",
+    "url": "Physics/Mechanical Properties of Solids PYQ Practice.html"
+  },
+  {
+    "name": "Motion in One Dimension",
+    "subject": "Physics",
+    "url": "Physics/Motion in One Dimension PYQ Practice.html"
+  },
+  {
+    "name": "Motion in Two Dimensions",
+    "subject": "Physics",
+    "url": "Physics/Motion in Two Dimensions PYQ Practice.html"
+  },
+  {
     "name": "Nuclear Physics",
     "subject": "Physics",
     "url": "Physics/Nuclear Physics PYQ Practice.html"
+  },
+  {
+    "name": "Oscillations",
+    "subject": "Physics",
+    "url": "Physics/Oscillations PYQ Practice.html"
   },
   {
     "name": "Ray Optics",
@@ -2807,14 +2927,44 @@ var CHAPTER_POOL = [
     "url": "Physics/Ray Optics PYQ Practice.html"
   },
   {
+    "name": "Rotational Motion",
+    "subject": "Physics",
+    "url": "Physics/Rotational Motion PYQ Practice.html"
+  },
+  {
     "name": "Semiconductors",
     "subject": "Physics",
     "url": "Physics/Semiconductors PYQ Practice.html"
   },
   {
+    "name": "Thermal Properties of Matter",
+    "subject": "Physics",
+    "url": "Physics/Thermal Properties of Matter PYQ Practice.html"
+  },
+  {
+    "name": "Thermodynamics",
+    "subject": "Physics",
+    "url": "Physics/Thermodynamics PYQ Practice.html"
+  },
+  {
+    "name": "Units and Dimensions",
+    "subject": "Physics",
+    "url": "Physics/Units and Dimensions PYQ Practice.html"
+  },
+  {
     "name": "Wave Optics",
     "subject": "Physics",
     "url": "Physics/Wave Optics PYQ Practice.html"
+  },
+  {
+    "name": "Waves and Sound",
+    "subject": "Physics",
+    "url": "Physics/Waves and Sound PYQ Practice.html"
+  },
+  {
+    "name": "Work Power Energy",
+    "subject": "Physics",
+    "url": "Physics/Work Power Energy PYQ Practice.html"
   },
   {
     "name": "Alcohols Phenols and Ethers",
@@ -2835,6 +2985,21 @@ var CHAPTER_POOL = [
     "name": "Biomolecules",
     "subject": "Chemistry",
     "url": "Chemistry/Biomolecules PYQ Practice.html"
+  },
+  {
+    "name": "Carboxylic Acid Derivatives",
+    "subject": "Chemistry",
+    "url": "Chemistry/Carboxylic Acid Derivatives PYQ Practice.html"
+  },
+  {
+    "name": "Chemical Bonding and Molecular Structure",
+    "subject": "Chemistry",
+    "url": "Chemistry/Chemical Bonding and Molecular Structure PYQ Practice.html"
+  },
+  {
+    "name": "Chemical Equilibrium",
+    "subject": "Chemistry",
+    "url": "Chemistry/Chemical Equilibrium PYQ Practice.html"
   },
   {
     "name": "Chemical Kinetics",
@@ -2872,6 +3037,16 @@ var CHAPTER_POOL = [
     "url": "Chemistry/Mole Concept PYQ Practice.html"
   },
   {
+    "name": "Periodic Properties",
+    "subject": "Chemistry",
+    "url": "Chemistry/Periodic Properties PYQ Practice.html"
+  },
+  {
+    "name": "Practical Chemistry",
+    "subject": "Chemistry",
+    "url": "Chemistry/Practical Chemistry PYQ Practice.html"
+  },
+  {
     "name": "Redox Reactions",
     "subject": "Chemistry",
     "url": "Chemistry/Redox Reactions PYQ Practice.html"
@@ -2880,6 +3055,16 @@ var CHAPTER_POOL = [
     "name": "Solutions",
     "subject": "Chemistry",
     "url": "Chemistry/Solutions PYQ Practice.html"
+  },
+  {
+    "name": "Structure of Atom",
+    "subject": "Chemistry",
+    "url": "Chemistry/Structure of Atom PYQ Practice.html"
+  },
+  {
+    "name": "Thermodynamics",
+    "subject": "Chemistry",
+    "url": "Chemistry/Thermodynamics PYQ Practice.html"
   },
   {
     "name": "d and f Block Elements",

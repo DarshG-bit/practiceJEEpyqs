@@ -1,0 +1,1500 @@
+<!DOCTYPE html><html lang="en"><head>
+<script>
+  (function(){
+    var t = localStorage.getItem('jee_theme');
+    if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Permutation and Combination - Type Notes</title><style>
+:root{--ink:#1d2433;--mut:#5a6478;--line:#dfe4ee;--bg:#eef1f7;--acc:#1f4e8c}*{box-sizing:border-box}
+body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:18px;color:var(--ink);background:var(--bg);line-height:1.55}
+.top{background:var(--acc);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.top h1{margin:0;font-size:18px;flex:1;min-width:160px}.top a{color:#fff;font-size:14px}
+.page{max-width:900px;margin:14px auto;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:10px}
+h1.t{font-size:22px;margin:4px 0 6px}h2{font-size:20px;color:var(--acc);margin:22px 0 6px}h3{font-size:18px;margin:16px 0 4px}
+p{margin:6px 0}math{font-size:1.15em}ul{margin:4px 0 8px;padding-left:24px}
+.gt{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}.gt td{border:1px solid #c5ccda;padding:6px 8px;vertical-align:top}.gt tr:first-child td{background:#f1f5fb}
+.tw{overflow-x:auto}.btn{border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:6px;padding:7px 14px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0}.btn.pri{background:var(--acc);color:#fff}
+.sm{font-size:14px;color:var(--mut)}a{color:var(--acc)}
+.typ{border-top:3px solid var(--acc);margin-top:26px;padding-top:4px}
+.ed{width:100%;min-height:54px;font-size:16px;border:1px solid #b9c3d6;border-radius:6px;padding:6px 8px;background:#fffef6;outline:none;white-space:pre-wrap;word-break:break-word;line-height:1.7}.ed.tall{min-height:130px}.gt .ed{min-height:120px}.gt td:first-child{width:36%}.gt td:first-child .ed{min-height:0}.ed:focus{border-color:#1f4e8c;box-shadow:0 0 0 2px #cfe0fa}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.3}.fr>span{display:block;min-width:.9em;padding:0 3px;min-height:1.2em}.fr>.n{border-bottom:1.5px solid #1d2433}.ed sub,.ed sup{line-height:0}
+#sym button.act{background:#ffd54a}#sym small{font-size:12px;font-weight:600;margin-left:2px}#sym .mf{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1;font-style:normal;font-size:12px}#sym .mf i{font-style:normal;padding:0 3px}#sym .mf i:first-child{border-bottom:1px solid #1d2433}#sym .w{min-width:52px;font-weight:700;background:#e8f0fc}
+.rev{display:none;border:2px solid #2e9b4f;background:#f2fbf5;border-radius:10px;padding:6px 14px;margin:12px 0}.rev.on{display:block}.rev h4{margin:6px 0;color:#1f7a3b}
+.how{background:#f7f9fd;border:1px solid var(--line);border-radius:8px;padding:6px 14px}
+@media(max-width:640px){.gt td:first-child{width:100%}.gt .ed{min-height:110px}.gt,.gt tbody,.gt tr,.gt td{display:block;width:100%}.gt tr{border:1px solid #c5ccda;margin:8px 0;border-radius:6px;overflow:hidden}.gt td{border:0;border-bottom:1px solid #e3e8f1}.gt td:first-child{background:#f1f5fb;font-weight:600}.gt tr:first-child td{background:inherit}.gt tr:first-child td:first-child{background:#f1f5fb}.page{padding:12px}}
+#sym{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#1f4e8c;padding:6px 8px;display:none;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}#sym.on{display:block}#sym button.w{padding:0 10px}#sym button{display:inline-block;min-width:40px;height:40px;margin:0 3px 0 0;font-size:18px;border:0;border-radius:6px;background:#fff;color:#1d2433;cursor:pointer}#sym>span{color:#cfe0fa;font-size:12px;margin-right:8px}@media(max-width:480px){#sym>span{display:none}}body.symon{padding-bottom:60px}
+
+/* --- Clean Print & Save as PDF Styling (Workbook layout) --- */
+@media print {
+  @page {
+    margin: 8mm 10mm;
+    size: A4 portrait;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 13.5pt !important;
+    line-height: 1.55 !important;
+    padding-bottom: 0 !important;
+  }
+  .page {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  /* HIDE ALL NAVIGATION, BUTTONS, INSTRUCTIONS */
+  .top, #back, .btn, button, .noprint, .how, details, #types, #types+ul, #sym,
+  .theme-btn, .top-links, a[href="#top"], .tpdf, .rev, .sm, .back, header {
+    display: none !important;
+  }
+
+  /* HEADINGS */
+  h1.t { font-size: 20pt !important; margin: 0 0 10px !important; color: #1f4e8c !important; }
+  h2 { font-size: 15.5pt !important; margin: 14px 0 6px !important; color: #1f4e8c !important; break-after: avoid !important; page-break-after: avoid !important; }
+  h3 { font-size: 13.5pt !important; margin: 10px 0 4px !important; break-after: avoid !important; page-break-after: avoid !important; }
+  p { font-size: 12.5pt !important; margin: 4px 0 !important; }
+
+  /* SPECIFIC TYPE PRINTING: HIDE UNSELECTED TYPES WHEN BODY HAS .one */
+  body.one section.typ:not(.pick) {
+    display: none !important;
+  }
+  
+  /* CREATOR SKIP CLASS FOR MAIN PDF */
+  section.typ.pr-skip {
+    display: none !important;
+  }
+
+  /* EACH TYPE STARTS ON A NEW PAGE */
+  section.typ {
+    border-top: 2.5px solid #1f4e8c !important;
+    padding-top: 10px !important;
+    margin-top: 14px !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  section.typ ~ section.typ {
+    break-before: page !important;
+    page-break-before: page !important;
+  }
+
+  /* TABLES: ROW-LEVEL BREAKING SO NO SPACE IS WASTED ON PREVIOUS PAGE */
+  .gt, table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    margin: 8px 0 !important;
+    font-size: 12.5pt !important;
+  }
+  .gt tr, tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .gt td, td, th {
+    border: 1.5px solid #64748b !important;
+    padding: 8px 10px !important;
+    font-size: 12.5pt !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+  .gt tr:first-child td, .gt td:first-child {
+    background: #f1f5fb !important;
+    font-weight: 700 !important;
+    color: #000 !important;
+  }
+
+  /* EDITABLE BOXES / USER WRITTEN NOTES: SPACIOUS WORKBOOK FEEL */
+  .ed {
+    border: 1.5px solid #64748b !important;
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 85px !important;
+    font-size: 13pt !important;
+    line-height: 1.6 !important;
+    padding: 10px 12px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    white-space: pre-wrap !important;
+    border-radius: 6px !important;
+  }
+}
+
+
+/* =================== ELEVATED TRUE AMOLED BLACK DARK MODE =================== */
+:root {
+  --bg-base: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --border-input: #cbd5e1;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --primary-blue: #2563eb;
+  --primary-blue-hover: #1d4ed8;
+}
+
+[data-theme="dark"] {
+  --ink: #ffffff;
+  --mut: #a1a1aa;
+  --line: #222224;
+  --bg: #000000;
+  --surface: #0a0a0c;
+  --surface-card: #0a0a0c;
+  --surface-elevated: #111114;
+  --accl: rgba(37, 99, 235, 0.2);
+  --accb: #3b82f6;
+  --hdr: #000000;
+  --hdrtx: #ffffff;
+  --tmbg: rgba(255, 255, 255, 0.08);
+  --hdrline: #222224;
+  --border-subtle: #222224;
+  --border-input: #2e2e34;
+  --text-muted: #a1a1aa !important;
+  --text-secondary: #e4e4e7 !important;
+}
+
+[data-theme="dark"] body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] a {
+  color: #60a5fa !important;
+}
+
+/* Card descendant links must preserve card layout & colors, never default link style */
+a.subject-card,
+a.subject-card *,
+a.ch-card,
+a.ch-card * {
+  text-decoration: none !important;
+}
+[data-theme="dark"] a.subject-card,
+[data-theme="dark"] a.subject-card *,
+[data-theme="dark"] a.ch-card,
+[data-theme="dark"] a.ch-card * {
+  text-decoration: none !important;
+}
+[data-theme="dark"] .subject-card-title {
+  color: #ffffff !important;
+}
+[data-theme="dark"] .subject-desc {
+  color: #a1a1aa !important;
+}
+[data-theme="dark"] .meta-chip {
+  background: #111114 !important;
+  border: 1px solid #222224 !important;
+  color: #d4d4d8 !important;
+}
+[data-theme="dark"] .ch-title {
+  color: #ffffff !important;
+}
+[data-theme="dark"] .ch-meta {
+  color: #a1a1aa !important;
+}
+
+/* Fix primary action buttons so text is ALWAYS crisp white (solves Pic 7 invisible words) */
+[data-theme="dark"] a.act-btn.primary,
+[data-theme="dark"] .act-btn.primary,
+[data-theme="dark"] a.btn.pri,
+[data-theme="dark"] .btn.pri,
+[data-theme="dark"] .btn-cbt-launch,
+[data-theme="dark"] .btn-modal-start,
+[data-theme="dark"] .start-exam-btn,
+[data-theme="dark"] button.pri {
+  color: #ffffff !important;
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  font-weight: 600 !important;
+}
+[data-theme="dark"] a.act-btn.primary:hover,
+[data-theme="dark"] .act-btn.primary:hover,
+[data-theme="dark"] a.btn.pri:hover,
+[data-theme="dark"] .btn.pri:hover,
+[data-theme="dark"] button.pri:hover {
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+}
+
+/* Eliminate Wasted Screen Space on Chapter Pages (solves Pic 3) */
+.panel {
+  max-width: 1040px !important;
+  margin: 24px auto !important;
+  padding: 28px 36px !important;
+  border-radius: 12px !important;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+[data-theme="dark"] .panel {
+  background: #0a0a0c !important;
+  border: 1px solid #222224 !important;
+}
+.wrap {
+  max-width: 1140px !important;
+}
+
+/* Question Type Cards, Selectors & Practice Controls in Dark Mode (solves Pic 3 white box error) */
+[data-theme="dark"] .tc,
+[data-theme="dark"] .gf,
+[data-theme="dark"] .sec,
+[data-theme="dark"] .kc,
+[data-theme="dark"] .tbox,
+[data-theme="dark"] #done .sec {
+  background: #0a0a0c !important;
+  border-color: #222224 !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .tc.zero {
+  background: #060608 !important;
+  border-color: #1a1a1c !important;
+  opacity: 0.6;
+}
+[data-theme="dark"] .selsum {
+  background: #081a36 !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .selsum.warn {
+  background: #3b1111 !important;
+  border-color: #dc2626 !important;
+  color: #fca5a5 !important;
+}
+[data-theme="dark"] #typelist label.pill input+span {
+  background: #111114 !important;
+  border: 1.5px solid #2e2e34 !important;
+  color: #93c5fd !important;
+}
+[data-theme="dark"] #typelist label.pill input:checked+span {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] #typelist .pill .cc {
+  color: #a1a1aa !important;
+}
+[data-theme="dark"] #typelist .pill input:checked+span .cc {
+  color: #ffffff !important;
+}
+[data-theme="dark"] .tc .tcnt,
+[data-theme="dark"] .gf .gfn,
+[data-theme="dark"] .cnt,
+[data-theme="dark"] label.rad,
+[data-theme="dark"] #typelist label.rad,
+[data-theme="dark"] #typelist .all span,
+[data-theme="dark"] .tnote,
+[data-theme="dark"] .note {
+  color: #a1a1aa !important;
+}
+[data-theme="dark"] #typelist .all span:hover {
+  color: #60a5fa !important;
+}
+[data-theme="dark"] label {
+  color: #ffffff !important;
+}
+[data-theme="dark"] .banner {
+  background: #091a10 !important;
+  border-color: #059669 !important;
+  color: #d1fae5 !important;
+}
+[data-theme="dark"] .banner a {
+  color: #6ee7b7 !important;
+}
+[data-theme="dark"] .gp {
+  background: #111114 !important;
+  border-color: #222224 !important;
+  color: #e4e4e7 !important;
+}
+[data-theme="dark"] .gp b {
+  color: #ffffff !important;
+}
+[data-theme="dark"] .lg {
+  background: #0a0a0c !important;
+  border-color: #222224 !important;
+  color: #d4d4d8 !important;
+}
+[data-theme="dark"] .lg b {
+  color: #ffffff !important;
+}
+[data-theme="dark"] .strip {
+  background: #0a0a0c !important;
+  border-color: #222224 !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .strip .no {
+  color: #a1a1aa !important;
+}
+[data-theme="dark"] .strip .mid b {
+  color: #60a5fa !important;
+}
+[data-theme="dark"] .strip .mid span,
+[data-theme="dark"] .strip .gl {
+  color: #a1a1aa !important;
+}
+[data-theme="dark"] .strip .gl b {
+  color: #e4e4e7 !important;
+}
+[data-theme="dark"] .tg em {
+  background: #111114 !important;
+  border-color: #222224 !important;
+  color: #d4d4d8 !important;
+}
+
+/* Overview Text Readability Fixes (solves Pic 2) */
+[data-theme="dark"] .metric-label {
+  color: #a1a1aa !important;
+}
+[data-theme="dark"] .metric-sub {
+  color: #d4d4d8 !important;
+}
+[data-theme="dark"] .subj-meter-header {
+  color: #e4e4e7 !important;
+}
+[data-theme="dark"] .subj-meter-count {
+  color: #a1a1aa !important;
+}
+[data-theme="dark"] .search-input {
+  color: #ffffff !important;
+  background: #121215 !important;
+  border-color: #2e2e34 !important;
+}
+[data-theme="dark"] .search-input::placeholder {
+  color: #71717a !important;
+}
+[data-theme="dark"] .search-count {
+  color: #a1a1aa !important;
+}
+
+/* Visible Typing Boxes in Dark Mode (solves Pic 6) */
+[data-theme="dark"] .ed,
+[data-theme="dark"] div[contenteditable="true"],
+[data-theme="dark"] textarea,
+[data-theme="dark"] input[type="text"],
+[data-theme="dark"] input[type="number"],
+[data-theme="dark"] input.num,
+[data-theme="dark"] .tin input,
+[data-theme="dark"] table.gt td[contenteditable="true"] {
+  background: #121215 !important;
+  border: 1.5px solid #2e2e34 !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+  padding: 8px 12px !important;
+}
+[data-theme="dark"] .ed:focus,
+[data-theme="dark"] div[contenteditable="true"]:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] input[type="text"]:focus,
+[data-theme="dark"] input[type="number"]:focus,
+[data-theme="dark"] input.num:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+  outline: none !important;
+}
+
+[data-theme="dark"] table,
+[data-theme="dark"] th,
+[data-theme="dark"] td,
+[data-theme="dark"] table.gt,
+[data-theme="dark"] table.gt td,
+[data-theme="dark"] table.gt th {
+  border-color: #222224 !important;
+}
+
+[data-theme="dark"] .o {
+  background: #0e0e11 !important;
+  border-color: #222224 !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .o:hover {
+  border-color: #3b82f6 !important;
+}
+[data-theme="dark"] .o.sel {
+  background: rgba(37, 99, 235, 0.18) !important;
+  border-color: #3b82f6 !important;
+}
+
+/* Attempt Cards in Dark Mode (solves Pic 4 & Pic 8) */
+[data-theme="dark"] .att-card {
+  background: #0e0e11 !important;
+  border: 1px solid #222224 !important;
+}
+[data-theme="dark"] .att-card:hover {
+  border-color: #2c2c32 !important;
+}
+[data-theme="dark"] .att-badge.cbt {
+  background: rgba(147, 51, 234, 0.15) !important;
+  color: #c084fc !important;
+  border-color: rgba(147, 51, 234, 0.3) !important;
+}
+[data-theme="dark"] .att-badge.practice {
+  background: rgba(37, 99, 235, 0.15) !important;
+  color: #93c5fd !important;
+  border-color: rgba(37, 99, 235, 0.3) !important;
+}
+[data-theme="dark"] .att-date {
+  color: #a1a1aa !important;
+}
+[data-theme="dark"] .att-stats-row {
+  color: #d4d4d8 !important;
+}
+[data-theme="dark"] .att-actions {
+  border-top-color: #222224 !important;
+}
+[data-theme="dark"] .att-btn {
+  background: #141418 !important;
+  border-color: #24242a !important;
+  color: #f4f4f6 !important;
+}
+[data-theme="dark"] .att-btn:hover {
+  background: #1c1c22 !important;
+  border-color: #2e2e36 !important;
+}
+[data-theme="dark"] .att-btn.continue {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .att-btn.continue:hover {
+  background: #15803d !important;
+}
+[data-theme="dark"] .att-btn.review {
+  background: rgba(37, 99, 235, 0.15) !important;
+  border-color: rgba(37, 99, 235, 0.3) !important;
+  color: #93c5fd !important;
+}
+[data-theme="dark"] .att-btn.delete {
+  background: rgba(220, 38, 38, 0.1) !important;
+  border-color: rgba(220, 38, 38, 0.3) !important;
+  color: #f87171 !important;
+}
+[data-theme="dark"] .btn-export-all {
+  background: #141418 !important;
+  border-color: #24242a !important;
+  color: #f4f4f6 !important;
+}
+[data-theme="dark"] .btn-export-all:hover {
+  background: #1c1c22 !important;
+  border-color: #2e2e36 !important;
+}
+[data-theme="dark"] .sub-pill-btn {
+  color: #93c5fd !important;
+  background: #0e0e11 !important;
+  border: 1px solid #222224 !important;
+}
+[data-theme="dark"] .sub-pill-btn:hover {
+  background: #18181c !important;
+  border-color: #3b82f6 !important;
+}
+
+/* Theme Toggle Button Outline Styling (solves Pic 17) */
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.theme-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+.theme-btn:active {
+  transform: scale(0.98);
+}
+[data-theme="dark"] .theme-btn {
+  background: #111114 !important;
+  border-color: #2e2e34 !important;
+  color: #f4f4f6 !important;
+}
+[data-theme="dark"] .theme-btn:hover {
+  background: #18181c !important;
+  border-color: #3b82f6 !important;
+}
+
+/* Question Sheet Container & Dark Mode (Pic 4) */
+[data-theme="dark"] .main,
+[data-theme="dark"] .side,
+[data-theme="dark"] .qhead,
+[data-theme="dark"] .qbody,
+[data-theme="dark"] .foot,
+[data-theme="dark"] .wrap {
+  background: #000000 !important;
+  border-color: #222224 !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .qhead b,
+[data-theme="dark"] #qno,
+[data-theme="dark"] .stem,
+[data-theme="dark"] .stem p {
+  color: #ffffff !important;
+}
+[data-theme="dark"] .src,
+[data-theme="dark"] .qhead .qt,
+[data-theme="dark"] #qtime {
+  color: #a1a1aa !important;
+}
+[data-theme="dark"] .starbtn {
+  background: #111114 !important;
+  border-color: #2e2e34 !important;
+  color: #fbbf24 !important;
+}
+[data-theme="dark"] .top {
+  background: #0a0a0c !important;
+  border-bottom: 1px solid #222224 !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .top h1 {
+  color: #ffffff !important;
+}
+[data-theme="dark"] .top a {
+  color: #93c5fd !important;
+}
+
+/* Materials & Type Notes (Light + Dark Mode Fixes - Pic 2 & Pic 7) */
+.how {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 14px 18px !important;
+  color: #0f172a !important;
+}
+.how p, .how b, .how span, .how li {
+  color: #1e293b !important;
+  line-height: 1.6 !important;
+}
+[data-theme="dark"] .page {
+  background: #000000 !important;
+  border-color: #222224 !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .how {
+  background: #141418 !important;
+  border: 1px solid #27272a !important;
+  border-radius: 10px !important;
+  padding: 14px 18px !important;
+  color: #f1f5f9 !important;
+}
+[data-theme="dark"] .how p,
+[data-theme="dark"] .how b,
+[data-theme="dark"] .how span,
+[data-theme="dark"] .how li {
+  color: #f1f5f9 !important;
+  line-height: 1.6 !important;
+}
+[data-theme="dark"] .gt {
+  border-color: #222224 !important;
+  background: #0a0a0c !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .gt td,
+[data-theme="dark"] .gt th {
+  border-color: #222224 !important;
+  background: #0a0a0c !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .gt tr:first-child td {
+  background: #18181c !important;
+  color: #60a5fa !important;
+  font-weight: 700 !important;
+}
+[data-theme="dark"] .gt td:first-child {
+  background: #111114 !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] details {
+  background: #0a0a0c !important;
+  border: 1px solid #222224 !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  color: #d4d4d8 !important;
+}
+[data-theme="dark"] summary {
+  color: #60a5fa !important;
+}
+[data-theme="dark"] .work h3,
+[data-theme="dark"] .work p,
+[data-theme="dark"] .work i {
+  color: #e4e4e7 !important;
+}
+[data-theme="dark"] .rev {
+  background: #061c0d !important;
+  border-color: #16a34a !important;
+  color: #dcfce7 !important;
+}
+[data-theme="dark"] .rev h4 {
+  color: #4ade80 !important;
+}
+[data-theme="dark"] .typ h2 {
+  color: #60a5fa !important;
+}
+[data-theme="dark"] .btn {
+  background: #111114 !important;
+  border-color: #2e2e34 !important;
+  color: #f4f4f6 !important;
+}
+[data-theme="dark"] .btn:hover {
+  background: #18181c !important;
+  border-color: #3b82f6 !important;
+}
+
+/* CBT Mode Answer Checking & Solutions Suppressor (Pic 3) */
+body.cbt-mode .chk,
+body.cbt-mode .chkb,
+body.cbt-mode .shb,
+body.cbt-mode .chkres,
+body.cbt-mode #savecur,
+.cbt-mode .chk,
+.cbt-mode .chkb,
+.cbt-mode .shb,
+.cbt-mode .chkres {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Header Top Back Button */
+.top-back-btn {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+  margin-right: 8px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.top-back-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+[data-theme="dark"] .top-back-btn {
+  background: #141418 !important;
+  border-color: #24242a !important;
+  color: #f4f4f6 !important;
+}
+[data-theme="dark"] .top-back-btn:hover {
+  background: #1c1c22 !important;
+  border-color: #3b82f6 !important;
+}
+
+
+
+/* =================== FIXES FOR USER FEEDBACK (PICS 1-11) =================== */
+
+/* 1. Prevent Option and Question Scrollbars (Pic 5) */
+.o, .oc, .opts, .stem, .qbody, .wrap, .main {
+  overflow: visible !important;
+  overflow-y: visible !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.o::-webkit-scrollbar,
+.oc::-webkit-scrollbar,
+.opts::-webkit-scrollbar,
+.stem::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.o {
+  min-height: 48px !important;
+  height: auto !important;
+  max-height: none !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* 2. Top Header Navigation & Button Alignment (Pic 8) */
+.top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 8px 16px !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
+}
+.top-left-controls,
+.top-right-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.top .btn,
+.top .theme-btn,
+.top .top-back-btn,
+.top button {
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+  font-size: 13px !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 3. Subject Index Action Buttons in Dark Mode (Pic 2) */
+[data-theme="dark"] .lk a {
+  background: #18181c !important;
+  border: 1px solid #2e2e34 !important;
+  color: #60a5fa !important;
+  text-decoration: none !important;
+  font-weight: 600 !important;
+}
+[data-theme="dark"] .lk a:hover {
+  background: #24242a !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .lk a.go {
+  background: #15803d !important;
+  border: 1px solid #22c55e !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+[data-theme="dark"] .lk a.go:hover {
+  background: #16a34a !important;
+}
+
+/* 4. Mode Cards in Dark Mode (Pic 3) */
+[data-theme="dark"] .mode-card {
+  background: #111114 !important;
+  border: 1.5px solid #27272a !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .mode-card div,
+[data-theme="dark"] .mode-card span,
+[data-theme="dark"] .mode-card p {
+  color: #e4e4e7 !important;
+}
+[data-theme="dark"] .mode-card.active {
+  background: #0d1e38 !important;
+  border-color: #3b82f6 !important;
+}
+[data-theme="dark"] .mode-card.active span {
+  color: #93c5fd !important;
+}
+
+/* 5. Question Type Pill & Stem Contrast in Dark Mode (Pic 4) */
+[data-theme="dark"] .qt,
+[data-theme="dark"] .qtype-badge {
+  background: #1e293b !important;
+  color: #93c5fd !important;
+  border: 1px solid #334155 !important;
+}
+[data-theme="dark"] .stem {
+  color: #f1f5f9 !important;
+}
+
+/* 6. Chapter Card Action Buttons in Dark Mode (Pic 6) */
+[data-theme="dark"] .btn-cbt {
+  background: #1e3a8a !important;
+  color: #93c5fd !important;
+  border: 1px solid #2563eb !important;
+}
+[data-theme="dark"] .btn-cbt:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .btn-practice {
+  background: #14532d !important;
+  color: #86efac !important;
+  border: 1px solid #16a34a !important;
+}
+[data-theme="dark"] .btn-practice:hover {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+
+/* 7. Subject Index Color Codes, Priority Borders & Class Tints (Pic 11) */
+[data-theme="dark"] .strip.pH { border-left: 5px solid #22c55e !important; }
+[data-theme="dark"] .strip.pM { border-left: 5px solid #f59e0b !important; }
+[data-theme="dark"] .strip.pL { border-left: 5px solid #94a3b8 !important; }
+
+[data-theme="dark"] .strip.cA { background: rgba(34, 197, 94, 0.08) !important; }
+[data-theme="dark"] .strip.cB { background: rgba(59, 130, 246, 0.08) !important; }
+[data-theme="dark"] .strip.cC { background: rgba(245, 158, 11, 0.08) !important; }
+[data-theme="dark"] .strip.cD { background: rgba(239, 68, 68, 0.08) !important; }
+
+/* 8. Sized & Centered CBT Scorecard and Compact Donut Chart (Pic 1 & Pic 10) */
+.cbt-scorecard {
+  max-width: 680px !important;
+  margin: 24px auto !important;
+  padding: 24px !important;
+  background: var(--surface-card, #ffffff) !important;
+  border: 1px solid var(--border-subtle, #e2e8f0) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06) !important;
+}
+[data-theme="dark"] .cbt-scorecard {
+  background: #0a0a0c !important;
+  border-color: #222224 !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4) !important;
+}
+.cbt-score-hero {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+  flex-wrap: wrap !important;
+}
+.cbt-score-left {
+  flex: 1 !important;
+  min-width: 240px !important;
+}
+.cbt-donut-wrap {
+  width: 95px !important;
+  height: 95px !important;
+  min-width: 95px !important;
+  min-height: 95px !important;
+  max-width: 95px !important;
+  max-height: 95px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+}
+.cbt-donut-svg {
+  width: 95px !important;
+  height: 95px !important;
+  min-width: 95px !important;
+  min-height: 95px !important;
+  max-width: 95px !important;
+  max-height: 95px !important;
+  flex-shrink: 0 !important;
+  transform: rotate(-90deg) !important;
+}
+.cbt-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: #475569;
+}
+[data-theme="dark"] .cbt-donut-legend {
+  color: #a1a1aa;
+}
+.cbt-donut-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cbt-donut-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.cbt-donut-dot.correct { background: #16a34a; }
+.cbt-donut-dot.wrong { background: #dc2626; }
+.cbt-donut-dot.unatt { background: #64748b; }
+.cbt-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.cbt-metric-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+[data-theme="dark"] .cbt-metric-item {
+  background: #111114 !important;
+  border-color: #222224 !important;
+}
+.cbt-metric-lbl {
+  font-size: 11px !important;
+  color: #64748b !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+[data-theme="dark"] .cbt-metric-lbl {
+  color: #94a3b8 !important;
+}
+.cbt-metric-num {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: #0f172a;
+}
+[data-theme="dark"] .cbt-metric-num {
+  color: #ffffff !important;
+}
+
+/* 9. Dark Mode Fixes for Type Notes & Question Types (Materials) */
+[data-theme="dark"] .page {
+  background: #000000 !important;
+  border-color: #222224 !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .how {
+  background: #141418 !important;
+  border: 1px solid #27272a !important;
+  border-radius: 10px !important;
+  padding: 14px 18px !important;
+  color: #f1f5f9 !important;
+}
+[data-theme="dark"] .how p,
+[data-theme="dark"] .how b,
+[data-theme="dark"] .how span,
+[data-theme="dark"] .how li {
+  color: #f1f5f9 !important;
+  line-height: 1.6 !important;
+}
+[data-theme="dark"] .gt {
+  border-color: #222224 !important;
+  background: #0a0a0c !important;
+}
+[data-theme="dark"] .gt td {
+  border-color: #222224 !important;
+  color: #e4e4e7 !important;
+}
+[data-theme="dark"] .gt tr:first-child td {
+  background: #141418 !important;
+  color: #93c5fd !important;
+}
+[data-theme="dark"] .ed {
+  background: #111114 !important;
+  border-color: #2e2e34 !important;
+  color: #ffffff !important;
+}
+[data-theme="dark"] .rev {
+  background: #0a1f10 !important;
+  border-color: #16a34a !important;
+  color: #86efac !important;
+}
+
+
+
+/* =================== CBT POPUP MODAL STYLING (FIX PIC 2) =================== */
+.cbt-modal-backdrop {
+  display: none;
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 10000 !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+}
+
+.cbt-modal-backdrop[style*="display: none"] {
+  display: none !important;
+}
+
+.cbt-modal-backdrop[style*="display: flex"],
+.cbt-modal-backdrop.open {
+  display: flex !important;
+  animation: cbtFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes cbtFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cbtModalPop {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.cbt-modal-box {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  padding: 24px 28px !important;
+  max-width: 480px !important;
+  width: 100% !important;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.35) !important;
+  box-sizing: border-box !important;
+  animation: cbtModalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  position: relative !important;
+}
+
+[data-theme="dark"] .cbt-modal-box {
+  background: #111114 !important;
+  color: #f1f5f9 !important;
+  border-color: #27272a !important;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.7) !important;
+}
+
+[data-theme="dark"] .cbt-modal-box h3 {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .cbt-modal-box p {
+  color: #94a3b8 !important;
+}
+
+.cbt-summary-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 16px 0 20px !important;
+  font-size: 14px !important;
+}
+
+.cbt-summary-table tr {
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+[data-theme="dark"] .cbt-summary-table tr {
+  border-bottom-color: #222224 !important;
+}
+
+.cbt-summary-table td {
+  padding: 10px 4px !important;
+  vertical-align: middle !important;
+}
+
+.cbt-summary-table td:last-child {
+  text-align: right !important;
+}
+
+[data-theme="dark"] .cbt-summary-table td {
+  color: #e4e4e7 !important;
+}
+
+/* CBT Modal Action Buttons (Fix Pic 9 black-on-black button) */
+#cbtConfirmSubmit {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #3b82f6 !important;
+  font-weight: 700 !important;
+  padding: 10px 18px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  transition: all 0.15s ease !important;
+}
+#cbtConfirmSubmit:hover {
+  background: #1d4ed8 !important;
+  border-color: #2563eb !important;
+}
+[data-theme="dark"] #cbtConfirmSubmit {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #3b82f6 !important;
+}
+[data-theme="dark"] #cbtConfirmSubmit:hover {
+  background: #1d4ed8 !important;
+}
+
+#cbtCancelSubmit {
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-weight: 600 !important;
+  padding: 10px 16px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  transition: all 0.15s ease !important;
+}
+#cbtCancelSubmit:hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+[data-theme="dark"] #cbtCancelSubmit {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+[data-theme="dark"] #cbtCancelSubmit:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Subject Portal Action Button Pills (Fix Pic 5) */
+.lk {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  margin-top: 10px !important;
+}
+.lk a.go {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #3b82f6 !important;
+  box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2) !important;
+  transition: all 0.15s ease !important;
+}
+.lk a.go:hover {
+  background: #1d4ed8 !important;
+  border-color: #2563eb !important;
+}
+.lk a:not(.go) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  background: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+  transition: all 0.15s ease !important;
+}
+.lk a:not(.go):hover {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  border-color: #94a3b8 !important;
+}
+[data-theme="dark"] .lk a.go {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #3b82f6 !important;
+}
+[data-theme="dark"] .lk a.go:hover {
+  background: #1d4ed8 !important;
+}
+[data-theme="dark"] .lk a:not(.go) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+[data-theme="dark"] .lk a:not(.go):hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+
+.cbt-dot {
+  display: inline-block !important;
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  margin-right: 8px !important;
+  vertical-align: middle !important;
+}
+.cbt-dot.green { background: #16a34a !important; }
+.cbt-dot.red { background: #ef4444 !important; }
+.cbt-dot.purple { background: #9333ea !important; }
+.cbt-dot.purple-green { background: #7c3aed !important; }
+.cbt-dot.gray { background: #64748b !important; }
+
+/* =================== REVIEW CARDS & DARK MODE OPTIONS (FIX PIC 1) =================== */
+.review-card {
+  background: var(--surface-card, #ffffff) !important;
+  border: 1px solid var(--border-subtle, #e2e8f0) !important;
+  border-radius: 12px !important;
+  padding: 16px 20px !important;
+  margin-bottom: 16px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04) !important;
+}
+[data-theme="dark"] .review-card {
+  background: #0e0e11 !important;
+  border-color: #222224 !important;
+  color: #f1f5f9 !important;
+}
+
+.review-opt {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 14px !important;
+  border-radius: 8px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  margin-bottom: 6px !important;
+  transition: all 0.15s ease !important;
+}
+[data-theme="dark"] .review-opt {
+  background: #141418 !important;
+  border-color: #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+.review-opt.correct-key {
+  border: 1.5px solid #22c55e !important;
+  background: #f0fdf4 !important;
+  color: #15803d !important;
+}
+[data-theme="dark"] .review-opt.correct-key {
+  border-color: #22c55e !important;
+  background: rgba(34, 197, 94, 0.15) !important;
+  color: #86efac !important;
+}
+
+.review-opt.user-wrong {
+  border: 1.5px solid #ef4444 !important;
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+}
+[data-theme="dark"] .review-opt.user-wrong {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #fca5a5 !important;
+}
+
+.review-opt-letter {
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  width: 22px !important;
+  flex-shrink: 0 !important;
+}
+[data-theme="dark"] .review-opt-letter {
+  color: #ffffff !important;
+}
+
+.review-opt-text {
+  flex: 1 !important;
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+}
+[data-theme="dark"] .review-opt-text {
+  color: #f1f5f9 !important;
+}
+[data-theme="dark"] .review-opt.correct-key .review-opt-text {
+  color: #86efac !important;
+}
+[data-theme="dark"] .review-opt.user-wrong .review-opt-text {
+  color: #fca5a5 !important;
+}
+
+.review-opt-badge {
+  margin-left: auto !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 3px 8px !important;
+  border-radius: 4px !important;
+  white-space: nowrap !important;
+}
+.review-opt-badge.correct {
+  color: #15803d !important;
+  background: #bbf7d0 !important;
+}
+[data-theme="dark"] .review-opt-badge.correct {
+  color: #86efac !important;
+  background: #14532d !important;
+  border: 1px solid #22c55e !important;
+}
+.review-opt-badge.wrong {
+  color: #b91c1c !important;
+  background: #fecaca !important;
+}
+[data-theme="dark"] .review-opt-badge.wrong {
+  color: #fca5a5 !important;
+  background: #450a0a !important;
+  border: 1px solid #ef4444 !important;
+}
+
+.review-answers-box {
+  margin-top: 14px !important;
+  padding: 12px 16px !important;
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  color: #0f172a !important;
+}
+[data-theme="dark"] .review-answers-box {
+  background: #141418 !important;
+  border-color: #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+/* Image diagrams inside questions & review cards in dark mode */
+[data-theme="dark"] .stem img,
+[data-theme="dark"] .stem-content img,
+[data-theme="dark"] .review-card img,
+[data-theme="dark"] .opts img {
+  background: #ffffff !important;
+  padding: 6px !important;
+  border-radius: 8px !important;
+  border: 1px solid #334155 !important;
+  display: inline-block !important;
+  max-width: 100% !important;
+}
+
+
+</style><link id="aiit-fav-16" rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB5klEQVR42p1TMU9TURg957uvIkUjiBKMiYlDGwUlxsFVB0yMJi0pttHJ2cW/8GBxdfEXuNmaJuBLJE4YN424oFTiQhyQOGhEjaXv3uNQnwGFiJ7hG+69555zvnwf8J+QQADdshvEMWx0tPu+WkUgoV2R6nW47e6S5PSABHI7a40GrFaDz87qdTjXWzgV0YoiBkOqc95jrlpZbnAn0uzskby3gSK8PyNgjGQfoXcgRrxH/uCB4avz8xcCf1dvJoUxBjdC6BBMQ/Jsk1oV7BsQHMlhByWl0nIrFowA+CApHI+CnYexH0GfJOYA7QexatKKjINB/K4ofc1ONFEpt+5KMBLBJMDBhkk7bCE8F5QC2jDYnDmtyFm/Q3hRKbUeI3XXHGwOAKamuq63RGg+LN6k8CVnPUlbnaNRb/ShPL64BgDNpHBSgZcmS8t3MnUAsKzLcQxLc9F9iC7VxmVnOFseX1yTYBJowS7KNAOAmfoWB/U6XK0G35w5cQPSUGR8BuOx3p727Mdor3ef/a3J8pvbcQybnu6q/3Lwc7oEgIy0QOKKJ/vksbD+NXc9Wg9TQf7R5ux/fABAANShfx+gpfye3JNyeelVZPvuQeFpdeLtSwDIsu+IzaMbx1sE/hlZf7jTPuyG/Ff8AHJN0tvJodC7AAAAAElFTkSuQmCC"><link id="aiit-fav-32" rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFXklEQVR42u1WXWyTVRh+3nParutggIKEQCSgrGUDA4KKGm0rGFnZT2Hpp1EvFEUDEhPREEOQb73wJ8iFMUZdSCR4QfQrrGzdYKCyFRIMhoBGux+HGkyMGIiiMAbtOef1YqsbMH5ECBfy3n3vOfme57zv8/4AN+x/aMQMyn/Ia4nUDyRCIVBbGwgApdPgePwagto2RGtr0MUMMdR5Xd0s9+bNUybno0FXC7SsLEaWldCD/du3B8Zls8ZrJI8Ai5Eqi9nShUrBZmU02r3PtiHov4CGQkERDqc1AM77k02lM9xS35NTKJGCCo3hGSTojFbmFyFEhdb8fk20a5XjQFoWNP3bnCYSEJkMOB6HGQD13yeJZmpt7vQUiFu1wnHDGCUFupl5D2ua6/WJ6lM9+quF1V0Rx4lJy0oYAOy6HNU6DgQQA1FCA9AAkNoRmAaDx4zBA1KSUUq3ul3iezYYYTQO9wj3cz6dvRugKGBO9PZy7vQp9TwAZDIJzkeNLgU6OK9OS+lNRdDz2dDTzFxEJOqzWu2GkRN8PnpCKfYKlrW//Xby25tHF641hAdNFktJmogBCmqqv1+ZD/0/QINRHQfyPFCn1OMt4oVEXGUMpgtB3yltNv7Y27PbP3xYOQMRrdjjctGnFeWdzU5DySQ3aIN0iV9PsGvZcHNmrGLaMar4tL+t7XC2thZMNKCZISOwd++EwiPHfCEpxCMAHiLBh43Bvuwp+Y5ltZ9sbpn6KIOXC8Aog9erIp07AaC+0b/a7aKHleY3FlZ27QCALVsDjRC8u6aqa11/7s+qFMqTcJzJxYXDCu7XxpQT4y4m6hGMjBH8cXRB134AaG4pfZoNL4HAMc7h7crKjj0AkNrur1IK9wrgmFvq9yKRQ2daW4OuP08eiRiDl7850BUeqkwBwMX9wWje6Z0kYJYYQ9MZ/Gq0onNz/lJzi79Ga1rNMD8rQy9FIx37AKCpyR9WTBFjMNYj+N0F/UTr6ma5w+F0LtkQWMPMb8XjMH3pHUJs5zpSqSnjhVvOlZJ7lJY9bHgFEVgp9WG0sjsJAA2fTxuL0+opBrtN1mxZtKi7I6+hMWOCFA6nVbLR/7gxWFwT7Zp3rvDOisA5fZuIun8B8HFDS+ntUGaXYXyysLJzZf5lo8b0zDa9uWKSYmc00nkwD5zJgC0LxrbTtGHDRC8z1grBy/v+HgOQuPxm4zilnj5RBdbUN/g39nW+oCuZ8tcmkyVzB1fN4MnmODEJAA1N/liy0Z9ihrBtiIuU+/kDgwgci7XnbBuC3VhPhJJUasr4eDytBNEcT6GYatsQzKBM5uySymQSbNsQWmEFg9YRwZSVgQa36ksSyJMoK4tRTXnnr8z8Q47FKwCglPHmsqxmzQksTiQmeAeLy3Ega2vBd9wZmMuEYnVafGnbEBfK/UUJ5F/DDNKQb4K5vK5xnI+IcjmD/UKL/QVFw1Y5zuQRlgXd2hp09bVqMIGfIcImy2rPhkJBcamUX/BCftjEqjsyAB2/RRbfBuAPKaiooqL9awE6VuBzb0om/dPD4bQCEkg2+6cDmOPzyA8AUCiU1ldMAADa2oKSGUSEXaz4WRD1ELG3aUdgmfRgNxl6DRKb6htKnrQsaGgsBWH9/PntvztOTAzWxxUROHo03S8y/gKgIAwHhKCI6uWtkYc7DlZVdR6ARiWBXkxtC3zEBvMgTH2fQBN8sX5zyYN8SRKBk8mJIzV5fwLQ7fPoeZHIob/y4rMsaMcp9XiH8XqVMycXVXe9YDNEnAb2hatiyUb/Z1u3TZ05MDUHNqMhFtGrvt2KxsaS0RcCYAZdaAm9Fmv29bHrCn7DrqX9DWIToNUS4fECAAAAAElFTkSuQmCC"><link id="aiit-fav-180" rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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"></head><body><div class="top"><div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><button class="theme-btn" type="button" title="Toggle theme"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><span>Dark</span></button></div>
+<h1>Permutation and Combination &middot; Type Notes</h1><a href="../index.html">&lsaquo; All chapters</a><a href="../Permutation%20and%20Combination%20PYQ%20Practice.html">Back to practice</a><a href="Permutation%20and%20Combination%20Question%20Types.html">Question Types &rsaquo;</a></div><div class="page"><h1 class="t"><b> PERMUTATION AND COMBINATION – TYPE NOTES</b></h1><p class="sm">JEE Main PYQ 2019–2025 · companion to the Practice Sheet</p><div class="how"><p><b> How to use these notes</b></p><p>1. Do these pages BEFORE the practice sheet, one type at a time.</p><p>2. Close all books and notes. Fill the blanks from memory; leave a gap if you cannot recall.</p><p>3. Then press &ldquo;Show completed notes&rdquo; under that type, correct your answers in a different colour (or your own notes), and note what you missed.</p><p>4. Now do that type&#x27;s questions on the sheet. Come back to the notes after the sheet to add anything new.</p><p>5. Re-fill the same page a week later with the prompts covered – this is what makes it stick.</p></div><div class="noprint sm"><button class="btn pri" id="pdf">Save my notes as PDF</button> <span class="sm">Opens the print screen: choose &ldquo;Save as PDF&rdquo;. Only the types you have written in are included.</span></div><details class="noprint sm"><summary>Move my notes to another device (advanced)</summary><p>The PDF is for reading and printing. To carry your notes to another phone or computer so you can keep editing them, save a notes file here and load it on the other device.</p><button class="btn" id="sv">Save my notes to a file</button><button class="btn" id="ld">Load notes from a file</button><input type="file" id="lf" accept=".json,application/json" hidden></details><details class="noprint sm"><summary>Typing in the notes boxes</summary><ul><li>Your answers are saved on this device only. Use &ldquo;Save my notes as PDF&rdquo; to keep a copy. To move your notes to another device, use the advanced option under the buttons.</li><li>Tap a box and use the bar at the bottom of the screen.</li><li>Subscript or superscript: select the text and press x&#8322; or x&#8319;, or press the button, type, and press it again.</li><li>Back to normal text: press Aa, or press the right arrow at the end of the subscript or superscript.</li><li>Fraction: press a/b, type the top, press Tab, type the bottom, press Tab again to continue.</li><li>You can also just type 1/2 or sqrt(x).</li></ul></details><details class="noprint sm"><summary>Keyboard shortcuts (computer keyboard)</summary><ul><li>Ctrl+H: superscript</li><li>Ctrl+L: subscript</li><li>Ctrl+Space: back to normal text</li><li>Ctrl+F: fraction (Tab moves from top to bottom to out)</li><li>Ctrl+I: integral &#8747;</li><li>Ctrl+S: sigma &#931;</li><li>Ctrl+R: square root &#8730;</li><li>Ctrl+P: pi &#960;</li><li>Ctrl+E: infinity &#8734;</li><li>Ctrl+&gt; (Ctrl+Shift+. on most keyboards): arrow &#8594;; press again for the &ldquo;implies&rdquo; arrow &#8658;</li><li>These work only while you are typing in a notes box. On a phone use the bar at the bottom.</li></ul></details><h3 id="types">Types</h3><ul><li><a href="#T1">Type 1. Counting numbers formed from digits: divisibility, digit sum and conditions</a></li><li><a href="#T2">Type 2. Words from the letters of a word: dictionary rank, vowels and consonants</a></li><li><a href="#T3">Type 3. Selections: teams and committees, boys and girls, objects and courses</a></li><li><a href="#T4">Type 4. Arrangements with restrictions: words from some letters, strings, seating and derangements</a></li><li><a href="#T5">Type 5. Subsets and number pairs with a sum, product, parity or gcd condition</a></li><li><a href="#T6">Type 6. Counting geometric figures: lines, triangles and polygons from points</a></li><li><a href="#T7">Type 7. Distributions: distinct objects into groups, identical objects and integral solutions</a></li><li><a href="#T8">Type 8. Identities and sums: nPr, nCr relations and the sum of numbers formed from digits</a></li><li><a href="#T9">Type 9. Prime factorisation: divisors, powers in a factorial and product solutions</a></li></ul><section class="typ" id="T1" data-k="1"><h2>Type 1. Counting numbers formed from digits: divisibility, digit sum and conditions <a class="sm noprint" href="#types" style="font-weight:400;white-space:nowrap">&#9666; Types menu</a></h2><p class="sm">42 questions on the sheet (Q1–42)  ·  Sub-topics: A1 numbers with a divisibility condition · A2 numbers with a condition on the sum or product of digits · A3 numbers formed from given digits (ranges, repetition)</p><div class="work"><h3><b> 1.  How do I spot this type?</b></h3><p><i>Write 2–3 clues from the question wording:</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_1"></div><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Multiplication principle</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_2"></div></td></tr><tr><td><p>Divisibility by 4</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_3"></div></td></tr><tr><td><p>Divisibility by 3 and 9</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_4"></div></td></tr><tr><td><p>Divisibility by 11</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_5"></div></td></tr><tr><td><p>Repeated digits</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_6"></div></td></tr><tr><td><p>Digit sum</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_7"></div></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I handle the digit 0?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_8"></div></td></tr><tr><td><p>How do I count numbers divisible by 6 or 11?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_9"></div></td></tr><tr><td><p>How do I count numbers with digit sum 14 or 15?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_10"></div></td></tr><tr><td><p>Numbers between two bounds: what changes?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_11"></div></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p><i>Add after you attempt the sheet (what went wrong, what to watch for):</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t1_12"></div></div><div class="noprint"><button class="btn pri sh">Show completed notes</button><button class="btn hd" style="display:none">Hide completed notes</button><button class="btn rs">Start this type again</button><button class="btn tpdf">Save this type as PDF</button></div><div class="rev"><h4>Completed notes &ndash; Type 1</h4><h3><b> 1.  How do I spot this type?</b></h3><p style="padding-left:14px">•  A number of a given length is formed from given digits, with or without repetition, and the number of such numbers is asked.</p><p style="padding-left:14px">•  The number must be divisible by 2, 3, 4, 5, 6, 7 or 11, or lie between two bounds.</p><p style="padding-left:14px">•  The sum or the product of the digits is given, or an even or odd sum is required.</p><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Multiplication principle</p></td><td><p>count place by place, the most restricted place first</p></td></tr><tr><td><p>Divisibility by 4</p></td><td><p>the number formed by the last two digits is divisible by 4</p></td></tr><tr><td><p>Divisibility by 3 and 9</p></td><td><p>the digit sum is divisible by 3 (or 9)</p></td></tr><tr><td><p>Divisibility by 11</p></td><td><p>(sum of digits in odd places) <math displaystyle="true"><mrow><mo>−</mo></mrow></math> (sum in even places) <math displaystyle="true"><mrow><mo>=</mo><mn>0</mn></mrow></math> or a multiple of 11</p></td></tr><tr><td><p>Repeated digits</p></td><td><p>arrangements of <math displaystyle="true"><mrow><mi>n</mi></mrow></math> digits with repeats: <math displaystyle="true"><mrow><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>p</mi><mo>!</mo><mspace width="0.3em"></mspace><mi>q</mi><mo>!</mo></mrow></mfrac></mrow></math></p></td></tr><tr><td><p>Digit sum</p></td><td><p>number of solutions of <math displaystyle="true"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><mi>s</mi></mrow></math> with <math displaystyle="true"><mrow><mn>0</mn><mo>≤</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>≤</mo><mn>9</mn></mrow></math> by stars and bars with a correction</p></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I handle the digit 0?</p></td><td><p>A number cannot start with 0: count the first place separately or subtract the cases that start with 0.</p></td></tr><tr><td><p>How do I count numbers divisible by 6 or 11?</p></td><td><p>Combine the tests: even last digit and digit sum divisible by 3 for 6; split the digits into two sets of equal sum difference for 11.</p></td></tr><tr><td><p>How do I count numbers with digit sum 14 or 15?</p></td><td><p>List the digit multisets (such as 5, 5, 4) and arrange each; or count solutions and remove those with a digit above 9.</p></td></tr><tr><td><p>Numbers between two bounds: what changes?</p></td><td><p>Split by the number of digits and by the first digit, and count the numbers of each length separately.</p></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p style="padding-left:14px">•  Letting a number start with 0.</p><p style="padding-left:14px">•  Counting repeated digits as different when arranging.</p><p style="padding-left:14px">•  Using the test for 4 on the last digit only.</p><p style="padding-left:14px">•  Missing a digit multiset when the sum or product is fixed.</p></div></section>
+<section class="typ" id="T2" data-k="2"><h2>Type 2. Words from the letters of a word: dictionary rank, vowels and consonants <a class="sm noprint" href="#types" style="font-weight:400;white-space:nowrap">&#9666; Types menu</a></h2><p class="sm">20 questions on the sheet (Q43–62)  ·  Sub-topics: B1 rank of a word in dictionary order · B2 words with vowels or consonants together, apart or in fixed places</p><div class="work"><h3><b> 1.  How do I spot this type?</b></h3><p><i>Write 2–3 clues from the question wording:</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_13"></div><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Rank of a word</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_14"></div></td></tr><tr><td><p>Words before a letter</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_15"></div></td></tr><tr><td><p>Repeated letters</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_16"></div></td></tr><tr><td><p>Together</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_17"></div></td></tr><tr><td><p>Never together</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_18"></div></td></tr><tr><td><p>Apart</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_19"></div></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I find the rank of a word?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_20"></div></td></tr><tr><td><p>How do I treat repeated letters?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_21"></div></td></tr><tr><td><p>Two groups together: how many blocks?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_22"></div></td></tr><tr><td><p>How do I place vowels apart?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_23"></div></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p><i>Add after you attempt the sheet (what went wrong, what to watch for):</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t2_24"></div></div><div class="noprint"><button class="btn pri sh">Show completed notes</button><button class="btn hd" style="display:none">Hide completed notes</button><button class="btn rs">Start this type again</button><button class="btn tpdf">Save this type as PDF</button></div><div class="rev"><h4>Completed notes &ndash; Type 2</h4><h3><b> 1.  How do I spot this type?</b></h3><p style="padding-left:14px">•  All the letters of a word (KANPUR, MATHS, PUBLIC) are used and the rank in a dictionary is asked.</p><p style="padding-left:14px">•  The vowels (or consonants) must come together, never together, or occupy given places.</p><p style="padding-left:14px">•  A word with repeated letters (ASSASSINATION, INDEPENDENCE, MATHEMATICS) is rearranged.</p><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Rank of a word</p></td><td><p>number of words before it <math displaystyle="true"><mrow><mo>+</mo><mn>1</mn></mrow></math></p></td></tr><tr><td><p>Words before a letter</p></td><td><p>fix each smaller letter first: <math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo></mrow></math> words for each, then repeat for the next place</p></td></tr><tr><td><p>Repeated letters</p></td><td><p><math displaystyle="true"><mrow><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>p</mi><mo>!</mo><mspace width="0.3em"></mspace><mi>q</mi><mo>!</mo><mspace width="0.3em"></mspace><mi>r</mi><mo>!</mo></mrow></mfrac></mrow></math></p></td></tr><tr><td><p>Together</p></td><td><p>treat the group as one letter, then arrange the group inside</p></td></tr><tr><td><p>Never together</p></td><td><p>total <math displaystyle="true"><mrow><mo>−</mo></mrow></math> together</p></td></tr><tr><td><p>Apart</p></td><td><p>arrange the other letters, then place the vowels in the gaps</p></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I find the rank of a word?</p></td><td><p>Write the letters in alphabetical order and count the words starting with each letter smaller than the first letter, then move to the next place.</p></td></tr><tr><td><p>How do I treat repeated letters?</p></td><td><p>Divide by the factorial of each repeat; when the repeated letter appears in the smaller letters, adjust the count.</p></td></tr><tr><td><p>Two groups together: how many blocks?</p></td><td><p>Make a block for each group and multiply the arrangements of the blocks and of each block.</p></td></tr><tr><td><p>How do I place vowels apart?</p></td><td><p>Arrange the consonants first; the vowels go into the gaps, including the ends.</p></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p style="padding-left:14px">•  Forgetting to divide by the factorial of a repeated letter.</p><p style="padding-left:14px">•  Counting the word itself in the number before it.</p><p style="padding-left:14px">•  Using the number of letters instead of the gaps for &#x27;apart&#x27;.</p><p style="padding-left:14px">•  Forgetting the arrangements inside the block.</p></div></section>
+<section class="typ" id="T3" data-k="3"><h2>Type 3. Selections: teams and committees, boys and girls, objects and courses <a class="sm noprint" href="#types" style="font-weight:400;white-space:nowrap">&#9666; Types menu</a></h2><p class="sm">20 questions on the sheet (Q63–82)  ·  Sub-topics: D1 teams and committees of boys and girls · D2 objects, courses, questions and fruits</p><div class="work"><h3><b> 1.  How do I spot this type?</b></h3><p><i>Write 2–3 clues from the question wording:</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_25"></div><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Selection</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_26"></div></td></tr><tr><td><p>Symmetry</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_27"></div></td></tr><tr><td><p>Two groups</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_28"></div></td></tr><tr><td><p>At least one</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_29"></div></td></tr><tr><td><p>All possible selections</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_30"></div></td></tr><tr><td><p>Matches in a tournament</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_31"></div></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I do &#x27;at least&#x27; conditions?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_32"></div></td></tr><tr><td><p>How do I choose from identical objects?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_33"></div></td></tr><tr><td><p>A person with a special condition (always, never included)?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_34"></div></td></tr><tr><td><p>Couples that do not play together?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_35"></div></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p><i>Add after you attempt the sheet (what went wrong, what to watch for):</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t3_36"></div></div><div class="noprint"><button class="btn pri sh">Show completed notes</button><button class="btn hd" style="display:none">Hide completed notes</button><button class="btn rs">Start this type again</button><button class="btn tpdf">Save this type as PDF</button></div><div class="rev"><h4>Completed notes &ndash; Type 3</h4><h3><b> 1.  How do I spot this type?</b></h3><p style="padding-left:14px">•  A team, committee or group is formed from boys and girls, batsmen and bowlers or students of different classes.</p><p style="padding-left:14px">•  The condition is &#x27;at least&#x27;, &#x27;at most&#x27; or &#x27;exactly&#x27; for one kind of member.</p><p style="padding-left:14px">•  Objects of different kinds, some identical, are chosen, or questions are chosen from sections.</p><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Selection</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>r</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>r</mi><mo>!</mo><mspace width="0.3em"></mspace><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo></mrow></mfrac></mrow></math></p></td></tr><tr><td><p>Symmetry</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>r</mi></mrow></msub><mo>=</mo><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow></msub></mrow></math></p></td></tr><tr><td><p>Two groups</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>m</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>⋅</mo><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>b</mi></mrow></msub></mrow></math> for <math displaystyle="true"><mrow><mi>a</mi></mrow></math> from the first and <math displaystyle="true"><mrow><mi>b</mi></mrow></math> from the second</p></td></tr><tr><td><p>At least one</p></td><td><p>total <math displaystyle="true"><mrow><mo>−</mo></mrow></math> none</p></td></tr><tr><td><p>All possible selections</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>n</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow></math> non-empty selections from <math displaystyle="true"><mrow><mi>n</mi></mrow></math> distinct objects</p></td></tr><tr><td><p>Matches in a tournament</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math> matches if every two play once</p></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I do &#x27;at least&#x27; conditions?</p></td><td><p>List the cases (at least 4 means 4, 5, 6, …) and add, or use total minus the unwanted cases.</p></td></tr><tr><td><p>How do I choose from identical objects?</p></td><td><p>Count the number taken from each kind, so the identical objects give a number of cases, not a combination.</p></td></tr><tr><td><p>A person with a special condition (always, never included)?</p></td><td><p>Always included: choose the rest from <math displaystyle="true"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>; never included: remove the person from the pool.</p></td></tr><tr><td><p>Couples that do not play together?</p></td><td><p>Count all pairs of matches and subtract those with a couple.</p></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p style="padding-left:14px">•  Adding the cases when they should be multiplied.</p><p style="padding-left:14px">•  Counting the same team twice in different cases.</p><p style="padding-left:14px">•  Using permutations when only a selection is needed.</p><p style="padding-left:14px">•  Forgetting that choices from separate groups multiply.</p></div></section>
+<section class="typ" id="T4" data-k="4"><h2>Type 4. Arrangements with restrictions: words from some letters, strings, seating and derangements <a class="sm noprint" href="#types" style="font-weight:400;white-space:nowrap">&#9666; Types menu</a></h2><p class="sm">16 questions on the sheet (Q83–98)  ·  Sub-topics: C1 words formed by choosing some letters · C2 forbidden patterns, strings and boxes · C3 seating in a row or circle, derangements</p><div class="work"><h3><b> 1.  How do I spot this type?</b></h3><p><i>Write 2–3 clues from the question wording:</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_37"></div><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Words from some letters</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_38"></div></td></tr><tr><td><p>Avoiding a string</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_39"></div></td></tr><tr><td><p>Circular arrangement</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_40"></div></td></tr><tr><td><p>No two together</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_41"></div></td></tr><tr><td><p>Derangements</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_42"></div></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I count words from the letters of EXAMINATION?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_43"></div></td></tr><tr><td><p>How do I avoid two strings at once?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_44"></div></td></tr><tr><td><p>Why <math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo></mrow></math> at a round table?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_45"></div></td></tr><tr><td><p>How do I count objects in a row with none adjacent?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_46"></div></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p><i>Add after you attempt the sheet (what went wrong, what to watch for):</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t4_47"></div></div><div class="noprint"><button class="btn pri sh">Show completed notes</button><button class="btn hd" style="display:none">Hide completed notes</button><button class="btn rs">Start this type again</button><button class="btn tpdf">Save this type as PDF</button></div><div class="rev"><h4>Completed notes &ndash; Type 4</h4><h3><b> 1.  How do I spot this type?</b></h3><p style="padding-left:14px">•  Some, but not all, letters of a word are used to make words of a fixed length.</p><p style="padding-left:14px">•  Arrangements must avoid a string (such as 153) or have a given pattern of boxes or symbols.</p><p style="padding-left:14px">•  People sit in a row or at a round table with &#x27;together&#x27;, &#x27;apart&#x27; or &#x27;none in their own seat&#x27;.</p><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Words from some letters</p></td><td><p>split by the pattern of repeats, choose letters, then <math displaystyle="true"><mrow><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>p</mi><mo>!</mo><mspace width="0.3em"></mspace><mi>q</mi><mo>!</mo></mrow></mfrac></mrow></math></p></td></tr><tr><td><p>Avoiding a string</p></td><td><p>total <math displaystyle="true"><mrow><mo>−</mo></mrow></math> (arrangements containing it as a block), with inclusion–exclusion</p></td></tr><tr><td><p>Circular arrangement</p></td><td><p><math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo></mrow></math>; with clockwise and anticlockwise the same: <math displaystyle="true"><mrow><mfrac><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></p></td></tr><tr><td><p>No two together</p></td><td><p>arrange the others, then choose gaps: <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>k</mi></mrow></msub></mrow></math></p></td></tr><tr><td><p>Derangements</p></td><td><p><math displaystyle="true"><mrow><msub><mrow><mi>D</mi></mrow><mrow><mi>n</mi></mrow></msub><mo>=</mo><mi>n</mi><mo>!</mo><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>!</mo></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn><mo>!</mo></mrow></mfrac><mo>−</mo><mo>…</mo><mo>+</mo><mfrac><mrow><msup><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow></mrow><mrow><mi>n</mi></mrow></msup></mrow><mrow><mi>n</mi><mo>!</mo></mrow></mfrac></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow></mrow></math>, <math displaystyle="true"><mrow><msub><mrow><mi>D</mi></mrow><mrow><mn>5</mn></mrow></msub><mo>=</mo><mn>44</mn></mrow></math></p></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I count words from the letters of EXAMINATION?</p></td><td><p>Split by the pattern: all different, one pair, two pairs; choose the letters and arrange them in each case.</p></td></tr><tr><td><p>How do I avoid two strings at once?</p></td><td><p>Use inclusion–exclusion: subtract each string, add back the arrangements containing both.</p></td></tr><tr><td><p>Why <math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo></mrow></math> at a round table?</p></td><td><p>Fix one person to remove the rotations, then arrange the others.</p></td></tr><tr><td><p>How do I count objects in a row with none adjacent?</p></td><td><p>Place the other objects, then choose among the gaps for the objects that must be apart.</p></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p style="padding-left:14px">•  Using <math displaystyle="true"><mrow><mi>n</mi><mo>!</mo></mrow></math> instead of <math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo></mrow></math> for a round table.</p><p style="padding-left:14px">•  Forgetting a pattern of repeated letters in the case count.</p><p style="padding-left:14px">•  Adding back the overlap twice in inclusion–exclusion.</p><p style="padding-left:14px">•  Ignoring the gaps at the two ends.</p></div></section>
+<section class="typ" id="T5" data-k="5"><h2>Type 5. Subsets and number pairs with a sum, product, parity or gcd condition <a class="sm noprint" href="#types" style="font-weight:400;white-space:nowrap">&#9666; Types menu</a></h2><p class="sm">12 questions on the sheet (Q99–110)  ·  Sub-topics: H1 subsets with a condition on the sum, product or consecutive elements · H2 numbers and pairs with a gcd, multiple or divisibility condition</p><div class="work"><h3><b> 1.  How do I spot this type?</b></h3><p><i>Write 2–3 clues from the question wording:</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_48"></div><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Subsets</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_49"></div></td></tr><tr><td><p>Product even</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_50"></div></td></tr><tr><td><p>Sum mod 3</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_51"></div></td></tr><tr><td><p>No two consecutive</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_52"></div></td></tr><tr><td><p>gcd condition</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_53"></div></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I count subsets with sum divisible by 3?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_54"></div></td></tr><tr><td><p>How do I use the complement for a product?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_55"></div></td></tr><tr><td><p>How do I handle gcd conditions?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_56"></div></td></tr><tr><td><p>Why check small cases?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_57"></div></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p><i>Add after you attempt the sheet (what went wrong, what to watch for):</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t5_58"></div></div><div class="noprint"><button class="btn pri sh">Show completed notes</button><button class="btn hd" style="display:none">Hide completed notes</button><button class="btn rs">Start this type again</button><button class="btn tpdf">Save this type as PDF</button></div><div class="rev"><h4>Completed notes &ndash; Type 5</h4><h3><b> 1.  How do I spot this type?</b></h3><p style="padding-left:14px">•  Non-empty subsets of a set are counted such that the sum is a multiple of 3 or the product is even.</p><p style="padding-left:14px">•  Two numbers are chosen from a range such that their sum, product, difference or gcd satisfies a condition.</p><p style="padding-left:14px">•  Subsets with no two consecutive numbers, or sums that can be written from given numbers.</p><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Subsets</p></td><td><p>a set of <math displaystyle="true"><mrow><mi>n</mi></mrow></math> elements has <math displaystyle="true"><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>n</mi></mrow></msup></mrow></math> subsets</p></td></tr><tr><td><p>Product even</p></td><td><p>all subsets <math displaystyle="true"><mrow><mo>−</mo></mrow></math> subsets with all odd elements</p></td></tr><tr><td><p>Sum mod 3</p></td><td><p>group elements by remainder <math displaystyle="true"><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow></math> and count each combination of remainders</p></td></tr><tr><td><p>No two consecutive</p></td><td><p>choose <math displaystyle="true"><mrow><mi>r</mi></mrow></math> of <math displaystyle="true"><mrow><mi>n</mi></mrow></math>: <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow></math></p></td></tr><tr><td><p>gcd condition</p></td><td><p>write the numbers as <math displaystyle="true"><mrow><mn>6</mn><mi>a</mi><mo>,</mo><mspace width="0.3em"></mspace><mn>6</mn><mi>b</mi></mrow></math> with <math displaystyle="true"><mrow><mi mathvariant="normal">gcd</mi><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math></p></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I count subsets with sum divisible by 3?</p></td><td><p>Group the elements into three classes by remainder and count the ways to take elements from each class so that the total remainder is 0.</p></td></tr><tr><td><p>How do I use the complement for a product?</p></td><td><p>The product is odd only when every element is odd, so count the subsets of odd numbers and subtract from the total.</p></td></tr><tr><td><p>How do I handle gcd conditions?</p></td><td><p>Factor out the gcd and count coprime pairs in the reduced range.</p></td></tr><tr><td><p>Why check small cases?</p></td><td><p>A recurrence or case list for small <math displaystyle="true"><mrow><mi>n</mi></mrow></math> catches errors in the general count.</p></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p style="padding-left:14px">•  Counting the empty set when &#x27;non-empty&#x27; is asked.</p><p style="padding-left:14px">•  Treating <math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow></mrow></math> and <math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>b</mi><mo>,</mo><mi>a</mi></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow></mrow></math> as different when the pair is unordered.</p><p style="padding-left:14px">•  Missing the case of remainder 0 elements.</p><p style="padding-left:14px">•  Forgetting to apply the range limits after dividing by the gcd.</p></div></section>
+<section class="typ" id="T6" data-k="6"><h2>Type 6. Counting geometric figures: lines, triangles and polygons from points <a class="sm noprint" href="#types" style="font-weight:400;white-space:nowrap">&#9666; Types menu</a></h2><p class="sm">11 questions on the sheet (Q111–121)  ·  Sub-topics: E1 lines, points and triangles formed by given points · E2 triangles and polygons from the vertices of a regular polygon</p><div class="work"><h3><b> 1.  How do I spot this type?</b></h3><p><i>Write 2–3 clues from the question wording:</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_59"></div><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Lines through <math displaystyle="true"><mrow><mi>n</mi></mrow></math> points</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_60"></div></td></tr><tr><td><p>Triangles</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_61"></div></td></tr><tr><td><p>Intersection points</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_62"></div></td></tr><tr><td><p>Triangles from polygon vertices</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_63"></div></td></tr><tr><td><p>Diagonals</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_64"></div></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I count triangles with points on sides?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_65"></div></td></tr><tr><td><p>How do I count triangles with no side of the polygon?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_66"></div></td></tr><tr><td><p>Parallel lines and intersections?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_67"></div></td></tr><tr><td><p>Probability of a triangle type?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_68"></div></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p><i>Add after you attempt the sheet (what went wrong, what to watch for):</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t6_69"></div></div><div class="noprint"><button class="btn pri sh">Show completed notes</button><button class="btn hd" style="display:none">Hide completed notes</button><button class="btn rs">Start this type again</button><button class="btn tpdf">Save this type as PDF</button></div><div class="rev"><h4>Completed notes &ndash; Type 6</h4><h3><b> 1.  How do I spot this type?</b></h3><p style="padding-left:14px">•  Points lie on lines or on the sides of a triangle or a rectangle and the number of triangles or lines is asked.</p><p style="padding-left:14px">•  The vertices of a regular polygon are joined and triangles with a condition on the sides are counted.</p><p style="padding-left:14px">•  Distinct lines, some parallel, are drawn and the number of intersection points is asked.</p><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Lines through <math displaystyle="true"><mrow><mi>n</mi></mrow></math> points</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>, and for <math displaystyle="true"><mrow><mi>k</mi></mrow></math> collinear points subtract <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>k</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>−</mo><mn>1</mn></mrow></math></p></td></tr><tr><td><p>Triangles</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>−</mo><msup><mrow><mo>​</mo></mrow><mrow><mi>k</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow></math> when <math displaystyle="true"><mrow><mi>k</mi></mrow></math> points are collinear</p></td></tr><tr><td><p>Intersection points</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>−</mo></mrow></math> (pairs of parallel lines)</p></td></tr><tr><td><p>Triangles from polygon vertices</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow></math>; with no side common subtract those with one or two polygon sides</p></td></tr><tr><td><p>Diagonals</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>−</mo><mi>n</mi></mrow></math></p></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I count triangles with points on sides?</p></td><td><p>Take all triples and subtract the triples on the same side, or choose points from three different sides.</p></td></tr><tr><td><p>How do I count triangles with no side of the polygon?</p></td><td><p>Subtract the triangles with two polygon sides (<math displaystyle="true"><mrow><mi>n</mi></mrow></math>) and with exactly one polygon side (<math displaystyle="true"><mrow><mi>n</mi><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow></mrow></math>).</p></td></tr><tr><td><p>Parallel lines and intersections?</p></td><td><p>Each pair of non-parallel lines meets once; subtract pairs within parallel groups.</p></td></tr><tr><td><p>Probability of a triangle type?</p></td><td><p>Count favourable triangles and divide by <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow></math>.</p></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p style="padding-left:14px">•  Forgetting to subtract the collinear triples.</p><p style="padding-left:14px">•  Counting a line more than once when points are collinear.</p><p style="padding-left:14px">•  Using <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow></math> for polygon triangles without removing polygon sides.</p><p style="padding-left:14px">•  Counting concurrent lines as separate intersection points.</p></div></section>
+<section class="typ" id="T7" data-k="7"><h2>Type 7. Distributions: distinct objects into groups, identical objects and integral solutions <a class="sm noprint" href="#types" style="font-weight:400;white-space:nowrap">&#9666; Types menu</a></h2><p class="sm">9 questions on the sheet (Q122–130)  ·  Sub-topics: F1 distinct objects into groups, cars and offices · F2 identical objects: integral solutions and candies</p><div class="work"><h3><b> 1.  How do I spot this type?</b></h3><p><i>Write 2–3 clues from the question wording:</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_70"></div><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Distinct objects, <math displaystyle="true"><mrow><mi>n</mi></mrow></math> into <math displaystyle="true"><mrow><mi>k</mi></mrow></math> boxes</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_71"></div></td></tr><tr><td><p>Onto distributions</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_72"></div></td></tr><tr><td><p>Identical objects</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_73"></div></td></tr><tr><td><p>Minimum for each</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_74"></div></td></tr><tr><td><p>Identical groups</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_75"></div></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>When do I use stars and bars?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_76"></div></td></tr><tr><td><p>How do I handle &#x27;each gets at least one&#x27;?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_77"></div></td></tr><tr><td><p>What if the offices are identical?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_78"></div></td></tr><tr><td><p>Distinct values for <math displaystyle="true"><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow></math>?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_79"></div></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p><i>Add after you attempt the sheet (what went wrong, what to watch for):</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t7_80"></div></div><div class="noprint"><button class="btn pri sh">Show completed notes</button><button class="btn hd" style="display:none">Hide completed notes</button><button class="btn rs">Start this type again</button><button class="btn tpdf">Save this type as PDF</button></div><div class="rev"><h4>Completed notes &ndash; Type 7</h4><h3><b> 1.  How do I spot this type?</b></h3><p style="padding-left:14px">•  Persons, books or oranges are distributed among children, cars, groups or offices and the number of ways is asked.</p><p style="padding-left:14px">•  Identical objects are shared with a minimum for each child.</p><p style="padding-left:14px">•  The number of integral solutions of <math displaystyle="true"><mrow><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi><mo>=</mo><mi>n</mi></mrow></math> with bounds is asked.</p><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Distinct objects, <math displaystyle="true"><mrow><mi>n</mi></mrow></math> into <math displaystyle="true"><mrow><mi>k</mi></mrow></math> boxes</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mi>k</mi></mrow><mrow><mi>n</mi></mrow></msup></mrow></math></p></td></tr><tr><td><p>Onto distributions</p></td><td><p>inclusion–exclusion: <math displaystyle="true"><mrow><msup><mrow><mi>k</mi></mrow><mrow><mi>n</mi></mrow></msup><mo>−</mo><msup><mrow><mo>​</mo></mrow><mrow><mi>k</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>1</mn></mrow></msub><msup><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow></mrow><mrow><mi>n</mi></mrow></msup><mo>+</mo><msup><mrow><mo>​</mo></mrow><mrow><mi>k</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub><msup><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow></mrow><mrow><mi>n</mi></mrow></msup><mo>−</mo><mo>…</mo></mrow></math></p></td></tr><tr><td><p>Identical objects</p></td><td><p>non-negative solutions of <math displaystyle="true"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><mi>n</mi></mrow></math>: <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math></p></td></tr><tr><td><p>Minimum for each</p></td><td><p>subtract the minimum first, then apply the formula</p></td></tr><tr><td><p>Identical groups</p></td><td><p>divide by the factorial of the number of identical groups</p></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>When do I use stars and bars?</p></td><td><p>When the objects are identical and the receivers are different.</p></td></tr><tr><td><p>How do I handle &#x27;each gets at least one&#x27;?</p></td><td><p>Use onto-function counting for distinct objects, or subtract 1 from each variable for identical objects.</p></td></tr><tr><td><p>What if the offices are identical?</p></td><td><p>Count the partitions of the people into at most that many non-empty groups.</p></td></tr><tr><td><p>Distinct values for <math displaystyle="true"><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow></math>?</p></td><td><p>Count the unordered triples that satisfy the equation and multiply by <math displaystyle="true"><mrow><mn>3</mn><mo>!</mo></mrow></math>.</p></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p style="padding-left:14px">•  Using stars and bars for distinct objects.</p><p style="padding-left:14px">•  Not subtracting the minimum before applying the formula.</p><p style="padding-left:14px">•  Dividing by factorials when the groups are different.</p><p style="padding-left:14px">•  Counting the empty group when it is not allowed.</p></div></section>
+<section class="typ" id="T8" data-k="8"><h2>Type 8. Identities and sums: nPr, nCr relations and the sum of numbers formed from digits <a class="sm noprint" href="#types" style="font-weight:400;white-space:nowrap">&#9666; Types menu</a></h2><p class="sm">6 questions on the sheet (Q131–136)  ·  Sub-topics: I1 identities, factorial expressions and the sum of numbers formed from given digits</p><div class="work"><h3><b> 1.  How do I spot this type?</b></h3><p><i>Write 2–3 clues from the question wording:</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_81"></div><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Permutations</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_82"></div></td></tr><tr><td><p>Consecutive combinations</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_83"></div></td></tr><tr><td><p>Telescoping</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_84"></div></td></tr><tr><td><p>Sum of numbers</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_85"></div></td></tr><tr><td><p>Factorial division</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_86"></div></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I use a ratio of combinations?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_87"></div></td></tr><tr><td><p>How do I sum <math displaystyle="true"><mrow><mi>k</mi><mo>⋅</mo><mi>k</mi><mo>!</mo></mrow></math>?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_88"></div></td></tr><tr><td><p>How do I find the sum of numbers formed from digits?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_89"></div></td></tr><tr><td><p>Repeated digits in the sum?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_90"></div></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p><i>Add after you attempt the sheet (what went wrong, what to watch for):</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t8_91"></div></div><div class="noprint"><button class="btn pri sh">Show completed notes</button><button class="btn hd" style="display:none">Hide completed notes</button><button class="btn rs">Start this type again</button><button class="btn tpdf">Save this type as PDF</button></div><div class="rev"><h4>Completed notes &ndash; Type 8</h4><h3><b> 1.  How do I spot this type?</b></h3><p style="padding-left:14px">•  A ratio of <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow></math> or <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>P</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow></math> values is given and <math displaystyle="true"><mrow><mi>n</mi></mrow></math> and <math displaystyle="true"><mrow><mi>r</mi></mrow></math> are asked.</p><p style="padding-left:14px">•  A sum like <math displaystyle="true"><mrow><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>!</mo><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>2</mn><mo>!</mo><mo>+</mo><mo>…</mo></mrow></math> must be written as <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>q</mi></mrow></msup><msub><mrow><mi>P</mi></mrow><mrow><mi>r</mi></mrow></msub><mo>−</mo><mi>s</mi></mrow></math>.</p><p style="padding-left:14px">•  The sum of all numbers formed from the digits of a given number is asked.</p><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Permutations</p></td><td><p><math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>P</mi></mrow><mrow><mi>r</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo></mrow></mfrac></mrow></math></p></td></tr><tr><td><p>Consecutive combinations</p></td><td><p><math displaystyle="true"><mrow><mfrac><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>n</mi><mo>−</mo><mi>r</mi></mrow><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math></p></td></tr><tr><td><p>Telescoping</p></td><td><p><math displaystyle="true"><mrow><mi>k</mi><mo>⋅</mo><mi>k</mi><mo>!</mo><mo>=</mo><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo><mo>−</mo><mi>k</mi><mo>!</mo></mrow></math></p></td></tr><tr><td><p>Sum of numbers</p></td><td><p>(sum of digits) <math displaystyle="true"><mrow><mo>×</mo></mrow></math> (numbers with a given digit in one place) <math displaystyle="true"><mrow><mo>×</mo><mspace width="0.3em"></mspace><mn>1111</mn></mrow></math></p></td></tr><tr><td><p>Factorial division</p></td><td><p><math displaystyle="true"><mrow><mfrac><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>!</mo></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo></mrow><mrow><msup><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>!</mo></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow></mrow><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo></mrow></msup></mrow></mfrac></mrow></math> is an integer</p></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I use a ratio of combinations?</p></td><td><p>Write each <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow></math> in terms of the next and equate the ratios to find <math displaystyle="true"><mrow><mi>n</mi></mrow></math> and <math displaystyle="true"><mrow><mi>r</mi></mrow></math>.</p></td></tr><tr><td><p>How do I sum <math displaystyle="true"><mrow><mi>k</mi><mo>⋅</mo><mi>k</mi><mo>!</mo></mrow></math>?</p></td><td><p>Replace <math displaystyle="true"><mrow><mi>k</mi><mo>⋅</mo><mi>k</mi><mo>!</mo></mrow></math> by <math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mo>!</mo><mo>−</mo><mi>k</mi><mo>!</mo></mrow></math> so the terms cancel.</p></td></tr><tr><td><p>How do I find the sum of numbers formed from digits?</p></td><td><p>Each digit appears equally often in every place; multiply by the place values and the number of arrangements.</p></td></tr><tr><td><p>Repeated digits in the sum?</p></td><td><p>Count the arrangements with a repeated digit fixed and divide accordingly.</p></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p style="padding-left:14px">•  Taking the same number of arrangements for every digit when digits repeat.</p><p style="padding-left:14px">•  Forgetting the place values 1, 10, 100, 1000.</p><p style="padding-left:14px">•  Mixing <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>P</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow></math> and <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>n</mi></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow></math> in a ratio.</p><p style="padding-left:14px">•  Not simplifying the factorial before testing divisibility.</p></div></section>
+<section class="typ" id="T9" data-k="9"><h2>Type 9. Prime factorisation: divisors, powers in a factorial and product solutions <a class="sm noprint" href="#types" style="font-weight:400;white-space:nowrap">&#9666; Types menu</a></h2><p class="sm">5 questions on the sheet (Q137–141)  ·  Sub-topics: G1 divisors, the highest power of a prime in <math displaystyle="true"><mrow><mi>n</mi><mo>!</mo></mrow></math> and product equations</p><div class="work"><h3><b> 1.  How do I spot this type?</b></h3><p><i>Write 2–3 clues from the question wording:</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t9_92"></div><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Number of divisors</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t9_93"></div></td></tr><tr><td><p>Power of <math displaystyle="true"><mrow><mi>p</mi></mrow></math> in <math displaystyle="true"><mrow><mi>n</mi><mo>!</mo></mrow></math></p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t9_94"></div></td></tr><tr><td><p>Solutions of <math displaystyle="true"><mrow><mi>x</mi><mi>y</mi><mi>z</mi><mo>=</mo><mi>N</mi></mrow></math></p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t9_95"></div></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I find the power of 3 in 50!?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t9_96"></div></td></tr><tr><td><p>How do I count divisors of a special form?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t9_97"></div></td></tr><tr><td><p>How do I count solutions of <math displaystyle="true"><mrow><mi>x</mi><mi>y</mi><mi>z</mi><mo>=</mo><mn>24</mn></mrow></math>?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t9_98"></div></td></tr><tr><td><p>Do I include 1 as a divisor?</p></td><td><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" data-id="t9_99"></div></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p><i>Add after you attempt the sheet (what went wrong, what to watch for):</i></p><div class="ed tall" contenteditable="true" role="textbox" aria-multiline="true" data-id="t9_100"></div></div><div class="noprint"><button class="btn pri sh">Show completed notes</button><button class="btn hd" style="display:none">Hide completed notes</button><button class="btn rs">Start this type again</button><button class="btn tpdf">Save this type as PDF</button></div><div class="rev"><h4>Completed notes &ndash; Type 9</h4><h3><b> 1.  How do I spot this type?</b></h3><p style="padding-left:14px">•  The largest power of a prime that divides <math displaystyle="true"><mrow><mi>n</mi><mo>!</mo></mrow></math> is asked.</p><p style="padding-left:14px">•  The number of divisors of a number of a special form (such as <math displaystyle="true"><mrow><mn>4</mn><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>) is asked.</p><p style="padding-left:14px">•  The number of positive solutions of <math displaystyle="true"><mrow><mi>x</mi><mi>y</mi><mi>z</mi><mo>=</mo><mi>N</mi></mrow></math> is asked.</p><h3><b> 2.  Formulae and laws</b></h3><div class="tw"><table class="gt"><tr><td><p>Number of divisors</p></td><td><p><math displaystyle="true"><mrow><mi>N</mi><mo>=</mo><msup><mrow><mi>p</mi></mrow><mrow><mi>a</mi></mrow></msup><msup><mrow><mi>q</mi></mrow><mrow><mi>b</mi></mrow></msup><mo>⇒</mo><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>a</mi><mo>+</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>b</mi><mo>+</mo><mn>1</mn></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow></mrow></math></p></td></tr><tr><td><p>Power of <math displaystyle="true"><mrow><mi>p</mi></mrow></math> in <math displaystyle="true"><mrow><mi>n</mi><mo>!</mo></mrow></math></p></td><td><p><math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">[</mo><mrow><mfrac><mrow><mi>n</mi></mrow><mrow><mi>p</mi></mrow></mfrac></mrow><mo fence="true" lspace="0" rspace="0">]</mo></mrow><mo>+</mo><mrow><mo fence="true" lspace="0" rspace="0">[</mo><mrow><mfrac><mrow><mi>n</mi></mrow><mrow><msup><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow><mo fence="true" lspace="0" rspace="0">]</mo></mrow><mo>+</mo><mrow><mo fence="true" lspace="0" rspace="0">[</mo><mrow><mfrac><mrow><mi>n</mi></mrow><mrow><msup><mrow><mi>p</mi></mrow><mrow><mn>3</mn></mrow></msup></mrow></mfrac></mrow><mo fence="true" lspace="0" rspace="0">]</mo></mrow><mo>+</mo><mo>…</mo></mrow></math></p></td></tr><tr><td><p>Solutions of <math displaystyle="true"><mrow><mi>x</mi><mi>y</mi><mi>z</mi><mo>=</mo><mi>N</mi></mrow></math></p></td><td><p>distribute each prime power: <math displaystyle="true"><mrow><msup><mrow><mo>​</mo></mrow><mrow><mi>a</mi><mo>+</mo><mn>2</mn></mrow></msup><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math> ways for <math displaystyle="true"><mrow><msup><mrow><mi>p</mi></mrow><mrow><mi>a</mi></mrow></msup></mrow></math>, multiply over primes</p></td></tr></table></div><h3><b> 3.  Concepts and skills</b></h3><div class="tw"><table class="gt"><tr><td><p>How do I find the power of 3 in 50!?</p></td><td><p>Add <math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">[</mo><mrow><mfrac><mrow><mn>50</mn></mrow><mrow><mn>3</mn></mrow></mfrac></mrow><mo fence="true" lspace="0" rspace="0">]</mo></mrow><mo>+</mo><mrow><mo fence="true" lspace="0" rspace="0">[</mo><mrow><mfrac><mrow><mn>50</mn></mrow><mrow><mn>9</mn></mrow></mfrac></mrow><mo fence="true" lspace="0" rspace="0">]</mo></mrow><mo>+</mo><mrow><mo fence="true" lspace="0" rspace="0">[</mo><mrow><mfrac><mrow><mn>50</mn></mrow><mrow><mn>27</mn></mrow></mfrac></mrow><mo fence="true" lspace="0" rspace="0">]</mo></mrow><mo>=</mo><mn>16</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>22</mn></mrow></math>.</p></td></tr><tr><td><p>How do I count divisors of a special form?</p></td><td><p>List the residues of the prime powers and count the combinations that give the required remainder.</p></td></tr><tr><td><p>How do I count solutions of <math displaystyle="true"><mrow><mi>x</mi><mi>y</mi><mi>z</mi><mo>=</mo><mn>24</mn></mrow></math>?</p></td><td><p>Write <math displaystyle="true"><mrow><mn>24</mn><mo>=</mo><msup><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></msup><mo>⋅</mo><mn>3</mn></mrow></math> and distribute the powers of 2 and 3 among <math displaystyle="true"><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow></math> with stars and bars.</p></td></tr><tr><td><p>Do I include 1 as a divisor?</p></td><td><p>Yes, unless the question says proper divisors.</p></td></tr></table></div><h3><b> 4.  Mistakes to avoid</b></h3><p style="padding-left:14px">•  Using only the first term of the series for the power.</p><p style="padding-left:14px">•  Forgetting that 1 is a divisor.</p><p style="padding-left:14px">•  Not multiplying the cases of separate primes.</p><p style="padding-left:14px">•  Counting <math displaystyle="true"><mrow><mrow><mo fence="true" lspace="0" rspace="0">(</mo><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow><mo fence="true" lspace="0" rspace="0">)</mo></mrow></mrow></math> without order when order is meant.</p></div></section></div><div id="sym" class="noprint"><span>Insert:</span></div><script>
+(function(){var KEY="tn_Permutation and Combination";var S={ta:{},rev:{}};
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+S.ta=S.ta||{};S.rev=S.rev||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function san(n){var o='';[].forEach.call(n.childNodes,function(c){if(c.nodeType==3)o+=esc(c.textContent);else if(c.nodeType==1){var t=c.tagName.toLowerCase();
+ if(t=='br')o+='<br>';else if(t=='sub'||t=='sup')o+='<'+t+'>'+san(c)+'</'+t+'>';
+ else if(t=='span'&&/^(fr|n|d)$/.test(c.className))o+='<span class="'+c.className+'">'+san(c)+'</span>';
+ else if(t=='div'||t=='p')o+=(o?'<br>':'')+san(c);else o+=san(c)}});return o}
+function clean(h){return san(new DOMParser().parseFromString('<body>'+h+'</body>','text/html').body)}
+var eds=[].slice.call(document.querySelectorAll('.ed'));
+function txt(e){return e.textContent.replace(/​/g,'').trim()}
+function apply(){eds.forEach(function(t){t.innerHTML=clean(S.ta[t.dataset.id]||'')});
+ [].forEach.call(document.querySelectorAll('section.typ'),function(s){setRev(s,!!S.rev[s.dataset.k])})}
+function setRev(s,on){s.querySelector('.rev').classList.toggle('on',on);s.querySelector('.sh').style.display=on?'none':'';s.querySelector('.hd').style.display=on?'':'none'}
+function store(t){var h=clean(t.innerHTML);if(txt(t)||/<span class="fr"/.test(h))S.ta[t.dataset.id]=h;else delete S.ta[t.dataset.id];save()}
+eds.forEach(function(t){t.addEventListener('input',function(){store(t)});
+ t.addEventListener('paste',function(e){e.preventDefault();var x=(e.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,x)});
+ t.addEventListener('keydown',function(e){
+  if(e.key=='Enter'){e.preventDefault();document.execCommand('insertLineBreak');return}
+  if(e.ctrlKey&&!e.altKey&&!e.metaKey){last=t;var k=e.key,done2=true;
+   if(k=='h'||k=='H')fmt('superscript');else if(k=='l'||k=='L')fmt('subscript');
+   else if(k=='i'||k=='I')insText('\u222b');else if(k=='s'||k=='S')insText('\u03a3');
+   else if(k=='f'||k=='F')frac();else if(k=='r'||k=='R')insText('\u221a');
+   else if(k=='p'||k=='P')insText('\u03c0');else if(k=='e'||k=='E')insText('\u221e');
+   else if(k==' ')normal();else if(k=='>'||k=='.')arrow();else done2=false;
+   if(done2){e.preventDefault();return}}
+  if(e.key=='ArrowRight'&&!e.shiftKey){var s0=getSelection();if(s0.rangeCount&&s0.isCollapsed){var n0=s0.anchorNode,o0=s0.anchorOffset;var el=n0&&(n0.nodeType==3?n0.parentNode:n0);var sb=el&&el.closest?el.closest('sub,sup'):null;
+    if(sb&&t.contains(sb)&&n0.nodeType==3&&o0==n0.length&&sb.lastChild===n0){e.preventDefault();var z=sb.nextSibling;if(!(z&&z.nodeType==3)){z=document.createTextNode('\u200b');sb.parentNode.insertBefore(z,sb.nextSibling)}var rr=document.createRange();rr.setStart(z,z.length>0?1:0);rr.collapse(true);s0.removeAllRanges();s0.addRange(rr);return}}}
+  if(e.key=='Tab'){var sel=getSelection();if(!sel.rangeCount)return;var nd=sel.anchorNode;nd=nd&&nd.nodeType==3?nd.parentNode:nd;var sp=nd&&nd.closest?nd.closest('.fr>span'):null;
+   if(sp&&t.contains(sp)){e.preventDefault();var r=document.createRange();
+    if(sp.className=='n'){var d=sp.parentNode.querySelector('.d');r.selectNodeContents(d);r.collapse(false)}
+    else{var fr=sp.parentNode;r.setStartAfter(fr);r.collapse(true)}
+    sel.removeAllRanges();sel.addRange(r)}}})});
+[].forEach.call(document.querySelectorAll('section.typ'),function(s){var k=s.dataset.k;
+ s.querySelector('.sh').onclick=function(){var any=[].some.call(s.querySelectorAll('.ed'),function(t){return txt(t)||t.querySelector('.fr')});
+  /* unblocked show */
+  S.rev[k]=1;save();setRev(s,true);s.querySelector('.rev').scrollIntoView({behavior:'smooth',block:'nearest'})};
+ s.querySelector('.hd').onclick=function(){S.rev[k]=0;save();setRev(s,false)};
+ s.querySelector('.rs').onclick=function(){if(!confirm('Clear your answers for this type and hide its completed notes?'))return;
+  [].forEach.call(s.querySelectorAll('.ed'),function(t){t.innerHTML='';delete S.ta[t.dataset.id]});S.rev[k]=0;save();setRev(s,false)}});
+
+var oldTitle=document.title;
+function hasWork(s){var any=false;[].forEach.call(s.querySelectorAll('.ed'),function(t){if((t.textContent||'').trim())any=true});return any||!!S.rev[s.dataset.k]}
+function endPrint(){document.body.classList.remove('one');[].forEach.call(document.querySelectorAll('section.typ'),function(s){s.classList.remove('pick','pr-skip')});document.title=oldTitle}
+window.addEventListener('afterprint',endPrint);
+function doPrint(){setTimeout(function(){window.print()},50)}
+document.getElementById('pdf').onclick=function(){var secs=[].slice.call(document.querySelectorAll('section.typ')),n=0;
+ secs.forEach(function(s){if(hasWork(s))n++;else s.classList.add('pr-skip')});
+ /* unblocked pdf */ if(!n){secs.forEach(function(s){s.classList.remove('pr-skip')});}
+ document.title=KEY.replace(/^tn_/,'')+' - my Type Notes';doPrint()};
+[].forEach.call(document.querySelectorAll('section.typ'),function(s){s.querySelector('.tpdf').onclick=function(){
+ /* unblocked tpdf */
+ document.body.classList.add('one');s.classList.add('pick');document.title=KEY.replace(/^tn_/,'')+' - my Type Notes - Type '+s.dataset.k;doPrint()}});
+document.getElementById('sv').onclick=function(){var b=new Blob([JSON.stringify({v:2,notes:KEY,data:S})],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=KEY.replace(/[^A-Za-z0-9]+/g,'_')+'.json';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)};
+document.getElementById('ld').onclick=function(){document.getElementById('lf').click()};
+document.getElementById('lf').onchange=function(){var f=this.files[0];var inp=this;if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(o.notes!==KEY||!o.data)throw 0;S=o.data;S.ta=S.ta||{};S.rev=S.rev||{};save();apply();alert('Notes loaded.')}catch(e){alert('This file is not a Type Notes file for this chapter.')}inp.value=''};r.readAsText(f)};
+/* symbol bar */
+var bar=document.getElementById('sym'),last=null;
+function ed(){if(!last)return false;if(document.activeElement!==last)last.focus();return true}
+function done(){store(last);setTimeout(function(){if(typeof upd=='function')upd()},0)}
+function insText(c){if(!ed())return;document.execCommand('insertText',false,c);done()}
+function fmt(cmd){if(!ed())return;document.execCommand(cmd);done()}
+function normal(){if(!ed())return;if(document.queryCommandState('subscript'))document.execCommand('subscript');if(document.queryCommandState('superscript'))document.execCommand('superscript');done()}
+function arrow(){if(!ed())return;var sel=getSelection();if(sel.rangeCount&&sel.isCollapsed){var n=sel.anchorNode,o=sel.anchorOffset;if(n&&n.nodeType==3&&o>0&&n.textContent.charAt(o-1)=='\u2192'){sel.setBaseAndExtent(n,o-1,n,o);document.execCommand('insertText',false,'\u21d2');done();return}}insText('\u2192')}
+function frac(){if(!ed())return;var sel=getSelection();if(!sel.rangeCount)return;var r=sel.getRangeAt(0);if(!last.contains(r.commonAncestorContainer))return;
+ var tx=r.toString();r.deleteContents();var fr=document.createElement('span');fr.className='fr';
+ var n=document.createElement('span');n.className='n';n.textContent=tx||'​';var d=document.createElement('span');d.className='d';d.textContent='​';fr.appendChild(n);fr.appendChild(d);
+ var z=document.createTextNode('​');r.insertNode(z);r.insertNode(fr);
+ var nr=document.createRange();if(tx){nr.selectNodeContents(d);nr.collapse(false)}else{nr.selectNodeContents(n);nr.collapse(false)}sel.removeAllRanges();sel.addRange(nr);done()}
+var BT=[['a/b','Fraction: type the top, press Tab, type the bottom, press Tab again to continue',frac],['Aa','Back to normal text after a subscript or superscript (Ctrl+Space, or press the right arrow at the end)',normal],['x₂','Subscript (select text, or tap then type)',function(){fmt('subscript')}],['xⁿ','Superscript (select text, or tap then type)',function(){fmt('superscript')}]];
+var SY=['√','π','θ','α','β','λ','ω','∞','∫','Σ','≤','≥','≠','±','×','÷','→','⇒','°'];
+var lastT=0,lastK='';
+function guard(k,f){var n=Date.now();if(n-lastT<300&&k===lastK)return;lastT=n;lastK=k;f()}
+function mk(label,title,f){var b=document.createElement('button');b.type='button';b.textContent=label;if(title)b.title=title;
+ b.addEventListener('mousedown',function(e){e.preventDefault()});
+ b.addEventListener('touchstart',function(e){e.preventDefault();guard(label,f)},{passive:false});
+ b.addEventListener('click',function(){guard(label,f)});return b}
+BT.forEach(function(x){var b=mk(x[0],x[1],x[2]);b.className='w';if(x[0]=='x\u2082')b.dataset.c='subscript';if(x[0]=='x\u207f')b.dataset.c='superscript';var LB={'Aa':'Aa <small>Normal</small>','x₂':'x₂ <small>Sub</small>','xⁿ':'xⁿ <small>Super</small>','a/b':'<span class="mf"><i>a</i><i>b</i></span> <small>Fraction</small>'};if(LB[x[0]])b.innerHTML=LB[x[0]];bar.appendChild(b)});
+function upd(){if(!bar.classList.contains('on'))return;[].forEach.call(bar.querySelectorAll('button[data-c]'),function(b){var on=false;try{on=document.queryCommandState(b.dataset.c)}catch(e){}b.classList.toggle('act',on)})}
+document.addEventListener('selectionchange',upd);
+SY.forEach(function(c){bar.appendChild(mk(c,'',function(){insText(c)}))});
+eds.forEach(function(t){t.addEventListener('focus',function(){last=t;bar.classList.add('on');document.body.classList.add('symon')})});
+function hide(e){if(!e.target.closest('.ed')&&!e.target.closest('#sym')){bar.classList.remove('on');document.body.classList.remove('symon')}}
+document.addEventListener('mousedown',hide);document.addEventListener('touchstart',hide,{passive:true});
+apply();
+})();
+</script>
+<script>
+function initThemeToggle() {
+  var MOON_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+  var SUN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
+
+  function applyTheme(dark) {
+    if (dark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('jee_theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('jee_theme', 'light');
+    }
+    var btns = document.querySelectorAll('.theme-btn');
+    btns.forEach(function(b) {
+      b.innerHTML = dark ? (SUN_ICON + '<span>Light</span>') : (MOON_ICON + '<span>Dark</span>');
+      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
+  }
+  var isDark = localStorage.getItem('jee_theme') === 'dark' || 
+    (!localStorage.getItem('jee_theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  applyTheme(isDark);
+
+  if (!window._themeToggleAttached) {
+    window._themeToggleAttached = true;
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('.theme-btn');
+      if (btn) {
+        var currentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        applyTheme(!currentlyDark);
+      }
+    });
+  }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initThemeToggle);
+} else {
+  initThemeToggle();
+}
+</script>
+
+</body></html>
